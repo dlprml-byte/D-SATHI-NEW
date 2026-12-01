@@ -792,25 +792,100 @@ return String(s||'').replace(/[&<>"']/g,c=>({
 
 
 /* FETCH NEWS */
+/* IMPROVED NEWS FETCH SYSTEM */
 
 async function fetchFeed(key){
+
 const feed=feeds[key];
-const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
+
+const rssUrl=feed.url;
+
+let items=[];
+
+/* METHOD 1: RSS2JSON */
+
+try{
+
+const api='https://api.rss2json.com/v1/api.json?rss_url='+
+encodeURIComponent(rssUrl);
+
 const response=await fetch(api,{cache:'no-store'});
-if(!response.ok)throw new Error('News connection failed');
+
+if(!response.ok)throw new Error();
 
 const json=await response.json();
-if(json.status!=='ok'||!Array.isArray(json.items))throw new Error('Invalid feed');
 
-return json.items.slice(0,12).map(x=>({
+if(json.status==='ok' && Array.isArray(json.items)){
+
+items=json.items;
+
+}
+
+}catch(e){
+
+console.log('RSS2JSON unavailable, trying backup');
+
+}
+
+/* METHOD 2: BACKUP RSS PROXY */
+
+if(!items.length){
+
+try{
+
+const proxy='https://api.allorigins.win/raw?url='+
+encodeURIComponent(rssUrl);
+
+const response=await fetch(proxy,{cache:'no-store'});
+
+if(!response.ok)throw new Error();
+
+const xmlText=await response.text();
+
+const parser=new DOMParser();
+
+const xml=parser.parseFromString(xmlText,'text/xml');
+
+items=Array.from(xml.querySelectorAll('item')).map(item=>({
+
+title:item.querySelector('title')?.textContent||'',
+
+description:item.querySelector('description')?.textContent||'',
+
+link:item.querySelector('link')?.textContent||'',
+
+pubDate:item.querySelector('pubDate')?.textContent||''
+
+}));
+
+}catch(e){
+
+console.log('Backup news feed failed');
+
+}
+
+}
+
+if(!items.length)throw new Error('News unavailable');
+
+return items.slice(0,12).map(x=>({
+
 title:safeText(x.title),
+
 description:safeText(x.description).slice(0,220),
+
 link:x.link||'https://news.google.com/?hl=ne&gl=NP&ceid=NP:ne',
+
 image:x.thumbnail||x.enclosure?.link||fallbackImage,
+
 date:x.pubDate||'',
-source:x.author||feed.label,
+
+source:feed.label,
+
 category:feed.label
+
 })).filter(x=>x.title);
+
 }
 
 
