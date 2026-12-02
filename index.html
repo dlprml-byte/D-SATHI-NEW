@@ -3,1078 +3,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#102b4e">
-<meta name="description" content="D SATHI - नेपालको आफ्नै डिजिटल साथी। समाचार, पात्रो, मौसम, क्याल्कुलेटर र डिजिटल सेवाहरू।">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="D SATHI - नेपालको आफ्नै डिजिटल साथी">
+<link rel="manifest" href="./manifest.json">
 <title>D SATHI | नेपालको आफ्नै डिजिटल साथी</title>
-
 <style>
-:root {
-  --primary:#102b4e;
-  --secondary:#087f8c;
-  --bg:#f2f6fa;
-  --card:#ffffff;
-  --text:#172b3a;
-  --muted:#687989;
-  --border:#e3eaf0;
+:root{
+ --bg:#f4f6ff;--surface:#fff;--ink:#17233d;--muted:#78839a;--line:#e8ebf4;
+ --blue:#2465e8;--teal:#16a995;--pink:#e64c8d;--purple:#7654e8;
+ --shadow:0 9px 24px rgba(45,66,112,.10)
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;z-index:50;box-shadow:0 3px 15px #1c31500c}
+.brand{display:flex;align-items:center;gap:7px;font-size:31px;font-weight:800;color:#1744b9;letter-spacing:-1.5px}
+.brand-mark{font-size:39px;line-height:1;background:linear-gradient(135deg,#e52e42,#ffb22d 48%,#245eea 50%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.header-actions{display:flex;align-items:center;gap:9px}
+.lang-select{border:1px solid #dce1eb;background:#fff;border-radius:12px;padding:9px 10px;color:#34415c}
+.icon-btn{width:43px;height:43px;border:1px solid #e4e8f1;border-radius:50%;background:#f5f7fc;font-size:20px}
+.menu-btn{border:0;background:transparent;font-size:27px;color:#17233d;padding:4px}
+.langbar{margin:9px 15px 0;background:#edf0f5;border-radius:22px;padding:4px;display:flex;gap:3px}
+.langbar button{flex:1;border:0;background:transparent;border-radius:18px;padding:6px 4px;color:#78839a;font-size:12px}
+.langbar button.active{background:#fff;color:#19233a;font-weight:700;box-shadow:0 2px 7px #1b2b4a12}
+.hero{margin:16px 15px 0;padding:19px 17px 18px;border-radius:23px;color:white;background:linear-gradient(120deg,#087c76,#16b7a3);box-shadow:0 10px 24px #0d99852c;min-height:138px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-62px;top:-76px;background:#ffffff13}
+.hero-kicker{display:inline-block;background:#ffffff28;border:1px solid #ffffff35;border-radius:20px;padding:5px 10px;font-size:11px;margin-bottom:9px}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero h1{font-size:22px;margin:0 0 7px}
+.hero p{font-size:13px;line-height:1.55;margin:0;color:#e1fffb;max-width:255px}
+.hero-symbol{font-size:31px;background:#ffffff25;border:1px solid #ffffff50;border-radius:17px;width:55px;height:55px;display:grid;place-items:center;flex-shrink:0}
+.live-strip{margin:11px 15px 0;padding:9px 12px;background:#fff;border-radius:14px;box-shadow:var(--shadow);font-size:12px;color:#59657c;white-space:nowrap;overflow:hidden}
+.live-strip marquee{font-weight:600}
+.live-strip b{color:#17233d}
+.search-wrap{margin:15px 15px 0;position:relative}
+.search-wrap input{width:100%;height:49px;border:0;outline:0;background:#fff;border-radius:17px;padding:0 16px 0 44px;box-shadow:var(--shadow);color:var(--ink)}
+.search-icon{position:absolute;left:15px;top:14px;font-size:18px}
+.quick-row{display:flex;gap:9px;overflow-x:auto;padding:14px 15px 4px;scrollbar-width:none}
+.quick-row::-webkit-scrollbar{display:none}
+.quick-chip{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:25px;padding:10px 14px;font-weight:700;box-shadow:0 4px 12px #253b6510}
+.quick-chip span{margin-right:5px}
+.market-ticker{margin:13px 15px 20px;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:13px 10px;display:grid;grid-template-columns:repeat(3,1fr)}
+.market-item{text-align:center;border-right:1px solid var(--line);padding:2px 4px}
+.market-item:last-child{border:0}
+.market-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff2cf;font-size:17px;margin-bottom:5px}
+.market-item:nth-child(2) .market-icon{background:#edf0f5}
+.market-item:nth-child(3) .market-icon{background:#d9f8ed}
+.market-item small{display:block;color:var(--muted);font-weight:700}
+.market-item strong{font-size:12px}
+.section{margin:0 15px 21px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+.section-head h2{font-size:20px;margin:0}
+.section-head small{color:#a0a8b8}
+.news-card{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#fff;border-radius:20px;box-shadow:var(--shadow);min-height:205px}
+.news-feature{padding:13px;color:#fff;background:linear-gradient(145deg,#234a81,#12274b);display:flex;flex-direction:column;justify-content:flex-end;min-height:205px}
+.news-feature .news-tag{font-size:11px;opacity:.85}
+.news-feature strong{font-size:16px;line-height:1.5;margin-top:7px}
+.news-list{padding:12px 11px}
+.news-list article{padding:3px 0 10px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+.news-list article:last-child{border:0;margin:0}
+.news-list small{color:#8490a5}
+.news-list strong{display:block;font-size:13px;line-height:1.5;margin-top:5px}
+.plan-card{background:#fff;border-radius:20px;padding:17px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between}
+.plan-card h2{font-size:20px;margin:0}
+.plan-card p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.plan-card button{border:0;border-radius:20px;padding:9px 13px;background:#efedff;color:#7358df;font-weight:700}
+.services-hero{margin:0 15px 13px;padding:15px;border-radius:20px;background:linear-gradient(120deg,#07877d,#20b5a4);color:white}
+.services-hero h2{margin:0 0 5px;font-size:20px}
+.services-hero p{margin:0;font-size:12px;color:#e3fffb}
+.tools-search{margin:0 15px 12px;position:relative}
+.tools-search input{width:100%;height:44px;border:0;border-radius:14px;padding:0 14px 0 42px;box-shadow:var(--shadow);outline:0;background:#fff}
+.tools-search span{position:absolute;left:14px;top:11px}
+.pinned-head{display:flex;align-items:center;justify-content:space-between;margin:0 18px 10px}
+.pinned-head h3{margin:0;font-size:17px}
+.pinned-head small{color:#9aa3b3;font-size:10px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 15px}
+.tool-card{background:#fff;border-radius:20px;padding:8px 8px 12px;box-shadow:var(--shadow);min-width:0;position:relative;border:1px solid #edf0f6;transition:transform .15s}
+.tool-card:active{transform:scale(.98)}
+.tool-art{height:86px;border-radius:15px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:#fff;font-size:37px}
+.tool-art:before{content:"";position:absolute;width:130px;height:130px;border:1px solid #ffffff35;border-radius:50%;right:-40px;top:-68px}
+.tool-art:after{content:"";position:absolute;width:80px;height:80px;border:1px solid #ffffff30;border-radius:50%;left:-25px;bottom:-45px}
+.art-teal{background:linear-gradient(135deg,#08766e,#1b9e8e)}
+.art-purple{background:linear-gradient(135deg,#6b52db,#4936b9)}
+.art-pink{background:linear-gradient(135deg,#e94775,#b91e53)}
+.art-blue{background:linear-gradient(135deg,#2996b4,#137b9e)}
+.art-red{background:linear-gradient(135deg,#e13e45,#ad172d)}
+.art-gold{background:linear-gradient(135deg,#a57b2d,#72501b)}
+.art-violet{background:linear-gradient(135deg,#a36be9,#7046c5)}
+.art-orange{background:linear-gradient(135deg,#f29b24,#c96c0e)}
+.art-navy{background:linear-gradient(135deg,#2865e7,#2444aa)}
+.tool-label{position:absolute;top:7px;right:7px;background:#17233d55;border:1px solid #ffffff40;color:#fff;padding:3px 7px;border-radius:15px;font-size:9px}
+.pin-btn{position:absolute;left:7px;top:7px;border:0;border-radius:14px;background:#17233d66;color:#fff;padding:4px 7px;font-size:10px;z-index:2}
+.tool-card h4{font-size:14px;margin:9px 3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool-card p{font-size:11px;color:#929bad;margin:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty-state{display:none;text-align:center;color:var(--muted);padding:22px}
+.extra-tools{margin:19px 15px 0;background:#fff;border-radius:19px;padding:15px;box-shadow:var(--shadow)}
+.extra-tools h3{margin:0 0 11px;font-size:17px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini-tool{background:#f3f5fb;border-radius:12px;padding:11px 5px;text-align:center;font-size:11px;font-weight:700}
+.mini-tool span{display:block;font-size:21px;margin-bottom:5px}
+.pin-note{text-align:center;color:#9aa3b3;font-size:10px;margin:12px 15px 22px}
+.bottom-nav{position:fixed;z-index:60;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #e8ebf3;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(7px + env(safe-area-inset-bottom))}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#8791a5;font-size:11px}
+.bottom-nav .nav-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#f0f2f8}
+.bottom-nav a.active{color:#2465e8;font-weight:700}
+.bottom-nav a.active .nav-icon{background:#2465e8;color:white;box-shadow:0 5px 12px #2465e855}
+.content-card{margin:15px;background:#fff;border-radius:19px;padding:16px;box-shadow:var(--shadow)}
+.content-card h2{margin:0 0 12px;font-size:19px}
+.link-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.link-list a{background:#f3f5fb;border-radius:12px;padding:12px;font-size:13px;font-weight:700}
+footer{text-align:center;color:#8b95a8;font-size:11px;padding:22px 12px}
+body.dark{--bg:#101827;--surface:#1c293c;--ink:#edf3ff;--muted:#a8b4c8;--line:#344257;background:var(--bg);color:var(--ink)}
+body.dark .topbar,body.dark .lang-select,body.dark .langbar button.active,body.dark .quick-chip,body.dark .market-ticker,body.dark .news-card,body.dark .plan-card,body.dark .tool-card,body.dark .extra-tools,body.dark .content-card,body.dark .bottom-nav{background:#1c293c;color:#edf3ff}
+body.dark .search-wrap input,body.dark .tools-search input{background:#1c293c;color:#edf3ff}
+body.dark .tool-card p,body.dark .news-list small{color:#a8b4c8}
+body.dark .mini-tool,body.dark .link-list a{background:#29384f;color:#edf3ff}
+body.dark .icon-btn{background:#29384f;color:#fff}
+@media(min-width:650px){.hero,.services-hero,.tools-search,.pinned-head,.tools-grid,.section,.market-ticker,.quick-row,.live-strip{max-width:760px;margin-left:auto;margin-right:auto}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{margin-top:18px}.market-ticker{margin-top:14px;margin-bottom:22px}.news-card{max-width:760px;margin:auto}.tools-grid{padding:0}.section{margin-bottom:25px}}
 
-body.dark {
-  --bg:#101923;
-  --card:#1b2937;
-  --text:#f1f5f9;
-  --muted:#b4c0cb;
-  --border:#334353;
-}
+/* D SATHI in-app calendar, calculator and admin shell */
+.calendar-note{font-size:13px;color:var(--muted);line-height:1.6}.bs-today{background:linear-gradient(120deg,#0b315b,#087f80);color:#fff;border-radius:15px;padding:13px;font-size:17px;font-weight:800;text-align:center;margin:12px 0}
+.cal-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0}.cal-controls button,.reminder-row button,.admin-btn{border:0;border-radius:10px;padding:9px 12px;background:#eaf0ff;color:#1744b9;font-weight:800}.cal-controls strong{min-width:145px;text-align:center}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-cell{min-height:55px;border-radius:10px;background:#f4f6fb;padding:5px 2px;text-align:center;font-size:12px}.cal-cell.head{min-height:auto;background:#e9eef8;font-weight:800;padding:8px 1px}.cal-cell.sat{color:#dc344b}.cal-cell.today{background:#d8f7eb;outline:2px solid #19a77c;color:#075b48;font-weight:900}.cal-cell .ad-small{display:block;font-size:9px;color:#8a94a8;margin-top:3px}.cal-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:10px 0}.calendar-info{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.calendar-info h3{font-size:15px;margin:0 0 8px}.calendar-info p,.calendar-info small{font-size:12px;line-height:1.7;color:var(--muted)}.reminder-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.reminder-row input{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.reminder-list{font-size:12px;margin:8px 0}.reminder-item{display:flex;justify-content:space-between;padding:8px;background:#f4f6fb;border-radius:8px;margin:5px 0}.rashi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.rashi-card{background:#f3f5fb;border-radius:10px;padding:9px 6px;font-size:11px;line-height:1.5}.rashi-card b{display:block;font-size:12px;margin-bottom:3px}.data-credit{display:block;color:var(--muted);font-size:10px;line-height:1.6;margin-top:12px}.calc-wrap{max-width:380px;margin:auto;background:#102b4e;padding:13px;border-radius:18px}.calc-wrap input{width:100%;height:65px;border:0;border-radius:12px;background:#f6f9ff;text-align:right;padding:10px 14px;font-size:29px;font-weight:800;margin-bottom:10px;color:#102b4e}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-grid button{height:51px;border:0;border-radius:11px;background:#fff;color:#1b2d49;font-weight:800;font-size:18px}.calc-grid .calc-op{background:#dce8ff;color:#1744b9}.calc-grid .calc-fn{background:#fce8eb;color:#b72d43}.calc-grid .calc-equal{background:#13a88f;color:#fff}.calc-grid .calc-zero{grid-column:span 2}.admin-status{padding:11px;background:#fff4dc;border-radius:10px;font-size:12px;margin:10px 0}.admin-status span{color:#a36300;font-weight:800}.admin-btn{background:#102b4e;color:#fff}.admin-info{font-size:12px}
+body.dark .cal-cell,body.dark .rashi-card,body.dark .reminder-item{background:#29384f;color:#edf3ff}body.dark .cal-cell.head{background:#34445d}body.dark .reminder-row input{background:#1c293c;color:#edf3ff;border-color:#45536a}body.dark .admin-status{background:#4b3b20;color:#fff}
+@media(max-width:430px){.reminder-row{grid-template-columns:1fr 1fr}.reminder-row button{grid-column:span 2}.cal-cell{min-height:49px;font-size:11px}.rashi-grid{grid-template-columns:repeat(2,1fr)}}
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  font-family:Arial,"Noto Sans Devanagari",sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  padding-bottom:85px;
-  transition:.25s;
-}
-
-button,input {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-  border:0;
-}
-
-header {
-  background:linear-gradient(135deg,#102b4e,#087f8c);
-  color:white;
-  padding:17px 15px;
-  position:sticky;
-  top:0;
-  z-index:20;
-  box-shadow:0 3px 12px #0002;
-}
-
-.header-row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.logo {
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.logo small {
-  display:block;
-  font-size:11px;
-  font-weight:normal;
-  letter-spacing:0;
-}
-
-.header-buttons {
-  display:flex;
-  gap:7px;
-}
-
-.header-buttons button {
-  background:#ffffff25;
-  color:white;
-  padding:9px 11px;
-  border-radius:10px;
-}
-
-.container {
-  max-width:850px;
-  margin:auto;
-  padding:14px;
-}
-
-.welcome {
-  background:linear-gradient(135deg,#102b4e,#087f8c);
-  color:white;
-  border-radius:18px;
-  padding:20px;
-  margin-bottom:15px;
-}
-
-.welcome h2 {
-  font-size:21px;
-  margin-bottom:7px;
-}
-
-.welcome p {
-  font-size:13px;
-  line-height:1.7;
-}
-
-.flag {
-  font-size:35px;
-  margin-bottom:8px;
-}
-
-.date-card {
-  background:var(--card);
-  padding:15px;
-  border-radius:15px;
-  margin-bottom:15px;
-  border:1px solid var(--border);
-}
-
-.date-card h3 {
-  color:var(--secondary);
-  margin-bottom:7px;
-}
-
-.section-title {
-  font-size:18px;
-  margin:20px 0 12px;
-  font-weight:800;
-}
-
-.quick-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-}
-
-.quick-item {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:13px;
-  text-align:center;
-  padding:13px 5px;
-  color:var(--text);
-  text-decoration:none;
-  font-size:12px;
-}
-
-.quick-item span {
-  display:block;
-  font-size:25px;
-  margin-bottom:6px;
-}
-
-.card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:13px;
-}
-
-.card h3 {
-  margin-bottom:9px;
-  font-size:16px;
-}
-
-.card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-
-.primary-btn {
-  display:inline-block;
-  background:var(--secondary);
-  color:white;
-  padding:10px 14px;
-  border-radius:9px;
-  text-decoration:none;
-  margin-top:10px;
-  font-size:13px;
-}
-
-.secondary-btn {
-  background:var(--primary);
-  color:white;
-  padding:10px 14px;
-  border-radius:9px;
-  margin-top:9px;
-}
-
-.search-box {
-  width:100%;
-  padding:13px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  margin-bottom:12px;
-}
-
-.services {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-
-.service {
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:15px 7px;
-  border-radius:13px;
-  text-align:center;
-  color:var(--text);
-  text-decoration:none;
-  font-size:12px;
-}
-
-.service span {
-  display:block;
-  font-size:26px;
-  margin-bottom:7px;
-}
-
-.news-item {
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-}
-
-.news-item:last-child {
-  border-bottom:0;
-}
-
-.news-item a {
-  color:var(--text);
-  text-decoration:none;
-  font-weight:bold;
-  font-size:14px;
-  line-height:1.6;
-}
-
-.news-item small {
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-}
-
-.news-tabs {
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  margin-bottom:12px;
-}
-
-.news-tabs button {
-  background:var(--bg);
-  color:var(--text);
-  padding:9px 13px;
-  border-radius:20px;
-  white-space:nowrap;
-  border:1px solid var(--border);
-}
-
-.news-tabs button.active {
-  background:var(--secondary);
-  color:white;
-}
-
-.calculator {
-  max-width:400px;
-  margin:auto;
-}
-
-.calc-display {
-  width:100%;
-  padding:20px 12px;
-  font-size:28px;
-  text-align:right;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--bg);
-  color:var(--text);
-  margin-bottom:12px;
-}
-
-.calc-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-}
-
-.calc-grid button {
-  padding:17px 5px;
-  font-size:19px;
-  border-radius:11px;
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-
-.calc-grid button.operator {
-  background:#087f8c;
-  color:white;
-}
-
-.calc-grid button.equal {
-  background:#102b4e;
-  color:white;
-}
-
-.calc-grid button.clear {
-  background:#c0392b;
-  color:white;
-}
-
-.weather-info {
-  font-size:14px;
-  line-height:1.9;
-}
-
-.profile {
-  text-align:center;
-}
-
-.profile img {
-  width:115px;
-  height:115px;
-  border-radius:50%;
-  object-fit:cover;
-  border:4px solid var(--secondary);
-  margin-bottom:12px;
-}
-
-.profile h3 {
-  font-size:19px;
-}
-
-.profile .role {
-  color:var(--secondary);
-  font-size:13px;
-  margin:5px 0;
-}
-
-.profile p {
-  margin-top:8px;
-}
-
-footer {
-  text-align:center;
-  color:var(--muted);
-  padding:20px 10px;
-  font-size:12px;
-}
-
-.bottom-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  background:var(--card);
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-around;
-  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
-  z-index:30;
-}
-
-.bottom-nav button {
-  background:none;
-  color:var(--muted);
-  font-size:10px;
-  text-align:center;
-}
-
-.bottom-nav span {
-  display:block;
-  font-size:21px;
-  margin-bottom:3px;
-}
-
-.status {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:8px;
-}
-
-.hidden {
-  display:none !important;
-}
-
-@media(max-width:380px) {
-  .quick-grid {
-    grid-template-columns:repeat(4,1fr);
-  }
-  .services {
-    grid-template-columns:repeat(2,1fr);
-  }
-}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="header-row">
-    <div class="logo">
-      D SATHI
-      <small>नेपालको आफ्नै डिजिटल साथी 🇳🇵</small>
-    </div>
-
-    <div class="header-buttons">
-      <button onclick="toggleLanguage()" id="languageBtn">EN</button>
-      <button onclick="toggleDark()">🌙</button>
-    </div>
-  </div>
+<header class="topbar">
+ <a class="brand" href="#home" aria-label="D SATHI Home"><span class="brand-mark">D</span><span>D Sathi</span></a>
+ <div class="header-actions">
+  <select class="lang-select" aria-label="भाषा" id="language"><option>नेपाली</option><option>English</option><option>हिन्दी</option></select>
+  <button class="icon-btn" id="themeToggle" aria-label="थिम बदल्नुहोस्">☀️</button>
+  <button class="menu-btn" id="menuBtn" aria-label="मेनु">☰</button>
+ </div>
 </header>
 
-<main class="container">
+<div class="langbar">
+ <button>English</button><button class="active">• नेपाली</button><button>हिन्दी</button>
+</div>
 
-<section class="welcome">
-  <div class="flag">🇳🇵</div>
-  <h2>जय नेपाल! स्वागत छ</h2>
-  <p>
-    D SATHI मा तपाईंलाई स्वागत छ।
-    समाचार, नेपाली पात्रो, मौसम, क्याल्कुलेटर
-    र दैनिक डिजिटल सेवाहरू एउटै ठाउँमा।
-  </p>
+<section class="hero" id="home">
+ <span class="hero-kicker">🇳🇵 D SATHI DIGITAL SERVICES</span>
+ <div class="hero-row">
+  <div><h1>सेवा तथा उपकरणहरू</h1><p>डिजिटल सेवाहरू, दैनिक उपयोगिता र व्यावहारिक टुल्सहरू — सबै एकै ठाउँमा।</p></div>
+  <div class="hero-symbol">▦</div>
+ </div>
 </section>
 
-<section class="date-card">
-  <h3>📅 आजको मिति र समय</h3>
-  <div id="todayDate">मिति लोड हुँदैछ...</div>
-  <div id="todayTime" class="status"></div>
-  <p class="status">
-    नोट: यहाँ देखाइएको मिति Gregorian हो।
-    विक्रम संवत् मिति पात्रो स्रोतबाट हेर्नुहोस्।
-  </p>
+<div class="live-strip"><marquee scrollamount="4">🟢 LIVE &nbsp; 📅 आज: <b id="todayDate">लोड हुँदैछ...</b> &nbsp; 📆 <b id="todayDay">लोड हुँदैछ...</b> &nbsp; 📍 मौसम: <b>कुश्मा, पर्वत</b> &nbsp; 🌡️ <b id="kusmaTemp">लोड हुँदैछ...</b> &nbsp; 🌤️ <b id="kusmaWeather">मौसम अपडेट</b> &nbsp; 🌧️ वर्षा: <b id="kusmaRain">--</b></marquee></div>
+
+<div class="search-wrap"><span class="search-icon">🔍</span><input id="globalSearch" type="search" placeholder="सेवा, समाचार वा टुल्स खोज्नुहोस्..." autocomplete="off"></div>
+
+<div class="quick-row">
+ <a class="quick-chip" href="#patro"><span>📅</span>हाम्रो पात्रो</a>
+ <a class="quick-chip" href="#tools"><span>🧰</span>उपकरण</a>
+ <a class="quick-chip" href="#market"><span>🪙</span>सुन–चाँदी</a>
+ <a class="quick-chip" href="#market"><span>💱</span>विदेशी मुद्रा</a>
+ <a class="quick-chip" href="#news"><span>📰</span>समाचार</a>
+</div>
+
+<div class="market-ticker" id="market">
+ <div class="market-item"><span class="market-icon">Au</span><small>सुन</small><strong>आजको दर हेर्नुहोस्</strong></div>
+ <div class="market-item"><span class="market-icon">Ag</span><small>चाँदी</small><strong>आजको दर हेर्नुहोस्</strong></div>
+ <div class="market-item"><span class="market-icon">$</span><small>डलर</small><strong>विनिमय दर हेर्नुहोस्</strong></div>
+</div>
+
+<section class="section" id="news">
+ <div class="section-head"><h2>🔴 ताजा समाचार</h2><small>नेपाल र विश्व</small></div>
+ <div class="news-card">
+  <a class="news-feature" href="https://www.onlinekhabar.com/" target="_blank" rel="noopener">
+   <span class="news-tag">नेपाल • समाचार</span><strong>नेपालका ताजा समाचार पढ्न यहाँ थिच्नुहोस्</strong>
+  </a>
+  <div class="news-list">
+   <article><small>नेपाल • समाचार</small><a href="https://ekantipur.com/" target="_blank" rel="noopener"><strong>कान्तिपुरका ताजा समाचारहरू</strong></a></article>
+   <article><small>नेपाल • समाचार</small><a href="https://www.setopati.com/" target="_blank" rel="noopener"><strong>सेतोपाटीका मुख्य समाचारहरू</strong></a></article>
+  </div>
+ </div>
 </section>
 
-<h2 class="section-title">⚡ छिटो सेवा</h2>
+<section class="section">
+ <div class="plan-card"><div><h2>🗓️ आजको योजना</h2><p>आजका काम र सम्झनाहरू लेख्नुहोस्।</p></div><button id="addNote">＋ नोट</button></div>
+ <div id="noteArea" style="display:none;margin-top:9px"><input id="noteInput" placeholder="आजको योजना लेख्नुहोस्"><button class="quick-chip" id="saveNote">सेभ गर्नुहोस्</button><p id="savedNote" style="font-size:12px;color:var(--muted)"></p></div>
+</section>
 
-<div class="quick-grid">
-  <a class="quick-item" href="#patro"><span>📅</span>नेपाली पात्रो</a>
-  <a class="quick-item" href="#weather"><span>🌤️</span>मौसम</a>
-  <a class="quick-item" href="#news"><span>📰</span>समाचार</a>
-  <a class="quick-item" href="#calculator"><span>🧮</span>Calculator</a>
-</div>
+<section id="tools">
+ <div class="services-hero"><h2>🧰 D SATHI Tools Center</h2><p>आफ्नो चाहिएको सेवा खोज्नुहोस्। कार्ड पिन गर्नुहोस् र सबै उपकरण तल स्क्रोल गरेर हेर्नुहोस्।</p></div>
+ <div class="tools-search"><span>🔎</span><input id="toolSearch" type="search" placeholder="सेवा वा टुल्स खोज्नुहोस्..."></div>
+ <div class="pinned-head"><h3>📌 पिन गरिएका</h3><small>Hold to unpin • 📌 थिचेर पिन गर्नुहोस्</small></div>
+ <div class="tools-grid" id="pinnedGrid"></div>
+ <div class="empty-state" id="pinnedEmpty">पिन गरिएका टुल्स यहाँ देखिनेछन्।</div>
+ <div class="pinned-head" style="margin-top:18px"><h3>⭐ सेवाहरू</h3><small id="toolCount">सबै उपकरण</small></div>
+ <div class="tools-grid" id="allTools">
+  <a class="tool-card" data-name="कोठा खोजी room rent housing" href="https://www.facebook.com/marketplace/" target="_blank" rel="noopener"><button class="pin-btn" type="button" aria-label="पिन">＋ पिन</button><div class="tool-art art-teal"><span class="tool-label">Verified*</span>🏠</div><h4>कोठा खोजी</h4><p>नेपालभर कोठा खोज्नुहोस्</p></a>
+  <a class="tool-card" data-name="फोटो भिडियो एडिटर photo video editor" href="https://www.canva.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-purple"><span class="tool-label">Editor</span>🖼️</div><h4>फोटो र भिडियो एडिटर</h4><p>डिजाइन तथा भिडियो सम्पादन</p></a>
+  <a class="tool-card" data-name="कम्युनिटी community post poll" href="https://www.facebook.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-pink"><span class="tool-label">Social</span>👥</div><h4>कम्युनिटी</h4><p>पोस्ट र पोल</p></a>
+  <a class="tool-card" data-name="कागजात documents pdf scan" href="https://www.ilovepdf.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-blue"><span class="tool-label">PDF</span>📄</div><h4>कागजातहरू</h4><p>स्क्यान, मर्ज र पीडीएफ</p></a>
+  <a class="tool-card" data-name="क्याल्कुलेटर उपकरण calculator converter" href="#calculator"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-purple"><span class="tool-label">D SATHI</span>🧮</div><h4>आफ्नै क्याल्कुलेटर</h4><p>क्याल्कुलेटर र उपयोगी टुल्स</p></a>
+  <a class="tool-card" data-name="निर्वाचन election civic" href="https://election.gov.np/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-red"><span class="tool-label">Civic</span>🗳️</div><h4>निर्वाचन</h4><p>निर्वाचनसम्बन्धी आधिकारिक जानकारी</p></a>
+  <a class="tool-card" data-name="सुन चाँदी मूल्य gold silver price" href="https://www.fenegosida.org/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-gold"><span class="tool-label">Live</span>🪙</div><h4>सुन–चाँदीको मूल्य</h4><p>नेपालको प्रकाशित दर हेर्नुहोस्</p></a>
+  <a class="tool-card" data-name="कालीमाटी तरकारी बजार मूल्य vegetable market" href="https://kalimatimarket.gov.np/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-violet"><span class="tool-label">Bazaar</span>🥬</div><h4>कालीमाटी तरकारी बजार</h4><p>दैनिक बजार मूल्य</p></a>
+  <a class="tool-card" data-name="सरकारी सेवा पोर्टल government services" href="https://nepal.gov.np/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-teal"><span class="tool-label">Portal</span>🏛️</div><h4>सरकारी सेवा तथा पोर्टल</h4><p>सरकारी सेवाहरू</p></a>
+  <a class="tool-card" data-name="भिसा जानकारी visa travel" href="https://nepalimmigration.gov.np/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-orange"><span class="tool-label">Travel</span>🛂</div><h4>भिसा जानकारी</h4><p>भिसा तथा यात्रा जानकारी</p></a>
+  <a class="tool-card" data-name="प्रीति unicode typing converter" href="https://www.google.com/search?q=Preeti+to+Unicode+converter+Nepali" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-red"><span class="tool-label">Typing</span>🔤</div><h4>प्रीति ↔ युनिकोड</h4><p>नेपाली टाइपिङ रूपान्तरण</p></a>
+  <a class="tool-card" data-name="इन्टरनेट स्पिड टेस्ट internet speed test" href="https://www.speedtest.net/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-navy"><span class="tool-label">Live</span>📶</div><h4>इन्टरनेट स्पिड टेस्ट</h4><p>डाउनलोड र अपलोड स्पिड</p></a>
+  <a class="tool-card" data-name="मौसम weather forecast" href="https://www.meteoblue.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-blue"><span class="tool-label">Weather</span>🌤️</div><h4>मौसम पूर्वानुमान</h4><p>कुश्मा तथा अन्य स्थानको मौसम</p></a>
+  <a class="tool-card" data-name="नक्सा maps direction" href="https://maps.google.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-teal"><span class="tool-label">Maps</span>🗺️</div><h4>नक्सा तथा बाटो</h4><p>स्थान र दिशा खोज्नुहोस्</p></a>
+  <a class="tool-card" data-name="अनुवाद translator language" href="https://translate.google.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-purple"><span class="tool-label">Language</span>🌐</div><h4>भाषा अनुवाद</h4><p>विभिन्न भाषा अनुवाद</p></a>
+  <a class="tool-card" data-name="स्वास्थ्य doctor health" href="https://www.hamrodoctor.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-pink"><span class="tool-label">Health</span>🩺</div><h4>स्वास्थ्य तथा डाक्टर</h4><p>स्वास्थ्य जानकारी र डाक्टर खोजी</p></a>
+  <a class="tool-card" data-name="शिक्षा learning knowledge" href="https://moecdc.gov.np/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-orange"><span class="tool-label">Learn</span>📚</div><h4>शिक्षा तथा ज्ञान</h4><p>शैक्षिक सामग्री र स्रोतहरू</p></a>
+  <a class="tool-card" data-name="युट्युब भिडियो entertainment" href="https://www.youtube.com/" target="_blank" rel="noopener"><button class="pin-btn" type="button">＋ पिन</button><div class="tool-art art-red"><span class="tool-label">Video</span>▶️</div><h4>भिडियो तथा मनोरञ्जन</h4><p>YouTube र भिडियो सामग्री</p></a>
+ </div>
+ <div class="empty-state" id="allEmpty">खोजिएको टुल भेटिएन। अर्को शब्द प्रयोग गर्नुहोस्।</div>
 
-<!-- PATRO -->
-
-<h2 class="section-title" id="patro">📅 नेपाली पात्रो</h2>
-
-<div class="card">
-  <h3>नेपाली पात्रो तथा राशिफल</h3>
-  <p>
-    दैनिक तिथि, बार, चाडपर्व, पञ्चाङ्ग,
-    मासिक पात्रो र राशिफल हेर्नुहोस्।
-  </p>
-
-  <a class="primary-btn"
-     href="https://nepalipatro.com.np/"
-     target="_blank" rel="noopener">
-     नेपाली पात्रो खोल्नुहोस् ↗
-  </a>
-
-  <a class="primary-btn"
-     href="https://www.hamropatro.com/"
-     target="_blank" rel="noopener">
-     हाम्रो पात्रो खोल्नुहोस् ↗
-  </a>
-</div>
-
-<!-- WEATHER -->
-
-<h2 class="section-title" id="weather">🌤️ मौसम जानकारी</h2>
-
-<div class="card">
-  <h3>📍 कुश्मा, पर्वत</h3>
-  <div id="weatherData" class="weather-info">
-    मौसम जानकारी लोड हुँदैछ...
+ <div class="extra-tools" id="digital-tools">
+  <h3>🧮 दैनिक डिजिटल उपकरणहरू</h3>
+  <div class="mini-grid">
+   <a class="mini-tool" href="#calculator"><span>🧮</span>हाम्रो क्याल्कुलेटर</a>
+   <a class="mini-tool" href="https://www.unitconverters.net/" target="_blank" rel="noopener"><span>📏</span>Unit Convert</a>
+   <a class="mini-tool" href="https://www.xe.com/currencyconverter/" target="_blank" rel="noopener"><span>💱</span>Currency</a>
+   <a class="mini-tool" href="https://www.timeanddate.com/" target="_blank" rel="noopener"><span>⏰</span>समय</a>
+   <a class="mini-tool" href="https://www.qr-code-generator.com/" target="_blank" rel="noopener"><span>▦</span>QR Code</a>
+   <a class="mini-tool" href="https://www.ilovepdf.com/" target="_blank" rel="noopener"><span>📑</span>PDF Tools</a>
+   <a class="mini-tool" href="https://www.remove.bg/" target="_blank" rel="noopener"><span>🖼️</span>BG Remove</a>
+   <a class="mini-tool" href="https://www.canva.com/" target="_blank" rel="noopener"><span>🎨</span>Design</a>
+   <a class="mini-tool" href="https://www.speedtest.net/" target="_blank" rel="noopener"><span>📶</span>Speed Test</a>
+   <a class="mini-tool" href="https://www.google.com/drive/" target="_blank" rel="noopener"><span>☁️</span>Drive</a>
+   <a class="mini-tool" href="https://www.google.com/maps/" target="_blank" rel="noopener"><span>📍</span>Maps</a>
+   <a class="mini-tool" href="https://translate.google.com/" target="_blank" rel="noopener"><span>🌍</span>Translate</a>
   </div>
-  <div id="weatherStatus" class="status"></div>
-  <button class="secondary-btn" onclick="loadWeather()">
-    मौसम Refresh गर्नुहोस्
-  </button>
-</div>
+ </div>
+ <p class="pin-note">* बाह्य सेवा/वेबसाइटमा खुल्ने सुविधाहरूको उपलब्धता सम्बन्धित सेवा प्रदायकमा निर्भर हुन्छ।</p>
+</section>
 
-<!-- NEWS -->
+<section class="content-card" id="patro">
+ <div class="section-head"><h2>🇳🇵 D SATHI आफ्नै नेपाली पात्रो</h2><small>BS / AD</small></div>
+ <p class="calendar-note">नेपाली मिति र अंग्रेजी मिति एउटै पात्रोमा। महिना बदल्न तीर थिच्नुहोस्।</p>
+ <div class="bs-today" id="bsToday">नेपाली मिति लोड हुँदैछ…</div>
+ <div class="cal-controls"><button id="prevBsMonth" aria-label="अघिल्लो महिना">‹</button><strong id="bsMonthTitle">महिना</strong><button id="nextBsMonth" aria-label="अर्को महिना">›</button><button id="bsTodayBtn">आज</button></div>
+ <div class="calendar-grid" id="bsCalendar"></div>
+ <div class="cal-legend"><span>🔴 शनिबार</span><span>🟢 आज</span><span>AD = अंग्रेजी मिति</span></div>
+ <div class="calendar-info"><h3>📌 तिथि र चाडपर्व</h3><p>तिथि, नक्षत्र र चाडपर्वको प्रमाणित दैनिक डाटा जडान गर्ने काम बाँकी छ। गलत मिति नदेखियोस् भनेर अहिले अनुमानित तिथि/चाडपर्व राखिएको छैन।</p></div>
+ <div class="calendar-info"><h3>🎂 जन्मदिन तथा वार्षिकोत्सव सम्झना</h3><div class="reminder-row"><input id="reminderName" placeholder="नाम / अवसर" maxlength="50"><input id="reminderDate" type="date" aria-label="मिति"><button id="addReminder">थप्नुहोस्</button></div><div id="reminderList" class="reminder-list"></div><small>यी सम्झनाहरू यही उपकरणको ब्राउजरमा मात्र सुरक्षित हुन्छन्।</small></div>
+ <div class="calendar-info"><h3>♈ १२ राशिफल</h3><p>मनोरञ्जनका लागि सामान्य राशिफल — यसलाई निश्चित भविष्यवाणी नमान्नुहोस्।</p><div class="rashi-grid" id="rashiGrid"></div></div>
+ <small class="data-credit">मिति रूपान्तरणका लागि खुला स्रोत Nepali date-converter पुस्तकालय प्रयोग गरिएको छ। तिथि/पर्व डाटा अलग्गै प्रमाणित स्रोतबाट जोड्नुपर्नेछ।</small>
+</section>
+<section class="content-card" id="calculator">
+ <h2>🧮 D SATHI आफ्नै क्याल्कुलेटर</h2>
+ <div class="calc-wrap"><input id="calcDisplay" value="0" readonly aria-label="गणना नतिजा"><div class="calc-grid">
+ <button data-calc="AC" class="calc-fn">AC</button><button data-calc="DEL" class="calc-fn">⌫</button><button data-calc="%" class="calc-fn">%</button><button data-calc="/" class="calc-op">÷</button>
+ <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="*" class="calc-op">×</button>
+ <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-" class="calc-op">−</button>
+ <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+" class="calc-op">+</button>
+ <button data-calc="0" class="calc-zero">0</button><button data-calc=".">.</button><button data-calc="=" class="calc-equal">=</button>
+ </div></div>
+</section>
+<section class="content-card" id="adminPanel">
+ <h2>🔐 D SATHI Secure Admin Panel</h2><p>प्रशासक ड्यासबोर्डको आधार तयार गरिएको छ। वास्तविक सुरक्षित लगइन, 2FA र प्रयोगकर्ता व्यवस्थापन चलाउन Supabase परियोजना तथा server-side नियम जडान गर्न बाँकी छ।</p>
+ <div class="admin-status"><b>स्थिति:</b> <span>Backend जडान हुन बाँकी</span></div>
+ <button class="admin-btn" id="adminInfoBtn">Admin सुरक्षा विवरण हेर्नुहोस्</button><div id="adminInfo" class="calendar-info" hidden><p>HTML भित्र राखिएको password वास्तविक सुरक्षा होइन। त्यसैले अहिले नक्कली admin password/login राखिएको छैन। Supabase Auth, Row Level Security (RLS), admin role र 2FA जडान भएपछि मात्र वास्तविक admin login सक्रिय गरिनेछ। Secret / service-role key कहिल्यै HTML मा राख्नु हुँदैन।</p></div>
+</section>
+<section class="content-card" id="games">
+ <h2>🎮 गेमिङ जोन</h2><p>Game Kingdom र अन्य खेलहरू।</p>
+ <a class="quick-chip" href="https://dlprml-byte.github.io/GAME-KINGDOM/" target="_blank" rel="noopener">Game Kingdom खोल्नुहोस् ↗</a>
+</section>
+<section class="content-card" id="account">
+ <h2>👤 D SATHI खाता</h2><p>D SATHI प्रयोग गर्नुभएकोमा धन्यवाद।</p>
+ <a class="quick-chip" href="mailto:dlprml@gmail.com">Developer लाई सम्पर्क गर्नुहोस्</a> <a class="quick-chip" href="#adminPanel">🔐 Admin Panel</a>
+</section>
 
-<h2 class="section-title" id="news">📰 ताजा नेपाली समाचार</h2>
+<footer><strong>D SATHI 🇳🇵</strong><br>नेपालको आफ्नै डिजिटल साथी<br>Made with ❤️ in Nepal · © 2026</footer>
 
-<div class="card">
-  <div class="news-tabs">
-    <button class="active" onclick="loadNews('nepal',this)">नेपाल</button>
-    <button onclick="loadNews('world',this)">विश्व</button>
-    <button onclick="loadNews('business',this)">अर्थतन्त्र</button>
-    <button onclick="loadNews('sports',this)">खेलकुद</button>
-  </div>
-
-  <div id="newsList">
-    समाचार लोड हुँदैछ...
-  </div>
-
-  <div id="newsStatus" class="status"></div>
-
-  <button class="secondary-btn" onclick="refreshNews()">
-    समाचार Refresh
-  </button>
-
-  <a class="primary-btn"
-     href="https://www.onlinekhabar.com/"
-     target="_blank" rel="noopener">
-     Onlinekhabar खोल्नुहोस्
-  </a>
-
-  <a class="primary-btn"
-     href="https://ekantipur.com/"
-     target="_blank" rel="noopener">
-     Kantipur खोल्नुहोस्
-  </a>
-</div>
-
-<!-- CALCULATOR -->
-
-<h2 class="section-title" id="calculator">🧮 D SATHI Calculator</h2>
-
-<div class="card calculator">
-  <h3>आफ्नै Calculator</h3>
-
-  <input id="calcDisplay"
-         class="calc-display"
-         type="text"
-         value="0"
-         readonly>
-
-  <div class="calc-grid">
-    <button class="clear" onclick="clearCalc()">AC</button>
-    <button onclick="deleteCalc()">⌫</button>
-    <button onclick="percentCalc()">%</button>
-    <button class="operator" onclick="addCalc('/')">÷</button>
-
-    <button onclick="addCalc('7')">7</button>
-    <button onclick="addCalc('8')">8</button>
-    <button onclick="addCalc('9')">9</button>
-    <button class="operator" onclick="addCalc('*')">×</button>
-
-    <button onclick="addCalc('4')">4</button>
-    <button onclick="addCalc('5')">5</button>
-    <button onclick="addCalc('6')">6</button>
-    <button class="operator" onclick="addCalc('-')">−</button>
-
-    <button onclick="addCalc('1')">1</button>
-    <button onclick="addCalc('2')">2</button>
-    <button onclick="addCalc('3')">3</button>
-    <button class="operator" onclick="addCalc('+')">+</button>
-
-    <button onclick="addCalc('0')">0</button>
-    <button onclick="addCalc('00')">00</button>
-    <button onclick="addCalc('.')">.</button>
-    <button class="equal" onclick="calculate()">=</button>
-  </div>
-</div>
-
-<!-- SERVICES -->
-
-<h2 class="section-title">🌐 डिजिटल सेवाहरू</h2>
-
-<input class="search-box"
-       id="serviceSearch"
-       placeholder="सेवा खोज्नुहोस्..."
-       oninput="searchServices()">
-
-<div class="services" id="serviceGrid">
-
-  <a class="service" href="https://www.hamropatro.com/" target="_blank" rel="noopener">
-    <span>📅</span>हाम्रो पात्रो
-  </a>
-
-  <a class="service" href="https://www.nepalipatro.com.np/" target="_blank" rel="noopener">
-    <span>🗓️</span>नेपाली पात्रो
-  </a>
-
-  <a class="service" href="https://www.nepalstock.com/" target="_blank" rel="noopener">
-    <span>📈</span>NEPSE
-  </a>
-
-  <a class="service" href="https://meroshare.cdsc.com.np/" target="_blank" rel="noopener">
-    <span>💹</span>MeroShare
-  </a>
-
-  <a class="service" href="https://www.nrb.org.np/" target="_blank" rel="noopener">
-    <span>💱</span>नेपाल राष्ट्र बैंक
-  </a>
-
-  <a class="service" href="https://www.daraz.com.np/" target="_blank" rel="noopener">
-    <span>🛍️</span>Daraz
-  </a>
-
-  <a class="service" href="https://www.google.com/maps" target="_blank" rel="noopener">
-    <span>📍</span>Google Maps
-  </a>
-
-  <a class="service" href="https://translate.google.com/" target="_blank" rel="noopener">
-    <span>🌍</span>Translate
-  </a>
-
-  <a class="service" href="https://www.canva.com/" target="_blank" rel="noopener">
-    <span>🎨</span>Canva
-  </a>
-
-  <a class="service" href="https://www.facebook.com/" target="_blank" rel="noopener">
-    <span>📘</span>Facebook
-  </a>
-
-  <a class="service" href="https://www.youtube.com/" target="_blank" rel="noopener">
-    <span>▶️</span>YouTube
-  </a>
-
-  <a class="service" href="https://chatgpt.com/" target="_blank" rel="noopener">
-    <span>🤖</span>AI Assistant
-  </a>
-
-  <a class="service" href="https://www.onlinekhabar.com/" target="_blank" rel="noopener">
-    <span>📰</span>Onlinekhabar
-  </a>
-
-  <a class="service" href="https://www.nagarikapp.gov.np/" target="_blank" rel="noopener">
-    <span>🏛️</span>नागरिक एप
-  </a>
-
-  <a class="service" href="https://www.google.com/search?q=gold+silver+price+nepal" target="_blank" rel="noopener">
-    <span>🥇</span>सुनचाँदी मूल्य
-  </a>
-
-  <a class="service" href="https://www.google.com/search?q=hospitals+near+me" target="_blank" rel="noopener">
-    <span>🏥</span>अस्पताल खोज्नुहोस्
-  </a>
-
-</div>
-
-<!-- APK -->
-
-<h2 class="section-title">📲 D SATHI App</h2>
-
-<div class="card">
-  <h3>D SATHI मोबाइल एप</h3>
-  <p>
-    D SATHI लाई मोबाइलमा Install गरेर
-    सजिलै प्रयोग गर्नुहोस्।
-  </p>
-
-  <a class="primary-btn"
-     href="https://raw.githubusercontent.com/dlprml-byte/D-SATHI-NEW/main/D.sathi.1.apk">
-     DOWNLOAD APK
-  </a>
-</div>
-
-<!-- DEVELOPER -->
-
-<h2 class="section-title">👨‍💻 Developer Profile</h2>
-
-<div class="card profile">
-  <img src="dilip-rimal.jpg"
-       alt="D SATHI Developer"
-       onerror="this.style.display='none'">
-
-  <h3>Dilip Rimal</h3>
-  <div class="role">Founder & Developer – D SATHI</div>
-
-  <p>
-    Proudly Nepali Developer 🇳🇵
-    <br>
-    नेपालको आफ्नै डिजिटल साथी निर्माण गर्ने प्रयास।
-  </p>
-
-  <a class="primary-btn"
-     href="https://www.facebook.com/"
-     target="_blank" rel="noopener">
-     Facebook Profile
-  </a>
-</div>
-
-<footer>
-  <p>🇳🇵 D SATHI – नेपालको आफ्नै डिजिटल साथी</p>
-  <p>Developed by Dilip Rimal</p>
-  <p>© <span id="year"></span> D SATHI. All Rights Reserved.</p>
-</footer>
-
-</main>
-
-<!-- BOTTOM NAV -->
-
-<nav class="bottom-nav">
-  <button onclick="goTo('home')">
-    <span>🏠</span>Home
-  </button>
-
-  <button onclick="goTo('patro')">
-    <span>📅</span>Patro
-  </button>
-
-  <button onclick="goTo('news')">
-    <span>📰</span>News
-  </button>
-
-  <button onclick="goTo('calculator')">
-    <span>🧮</span>Calculator
-  </button>
-
-  <button onclick="goTo('serviceGrid')">
-    <span>🌐</span>Services
-  </button>
+<nav class="bottom-nav" aria-label="मुख्य नेभिगेसन">
+ <a href="#home" class="active"><span class="nav-icon">⌂</span><span>गृहपृष्ठ</span></a>
+ <a href="#patro"><span class="nav-icon">▦</span><span>पात्रो</span></a>
+ <a href="#tools"><span class="nav-icon">▣</span><span>सेवाहरू</span></a>
+ <a href="#games"><span class="nav-icon">🎮</span><span>खेलहरू</span></a>
+ <a href="#account"><span class="nav-icon">♟</span><span>खाता</span></a>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/nepali-date-converter@3.4.2/dist/nepali-date-converter.umd.js"></script>
 <script>
-/* DATE AND TIME */
-
-function updateDate() {
-  const now = new Date();
-
-  document.getElementById("todayDate").textContent =
-    now.toLocaleDateString("ne-NP", {
-      weekday:"long",
-      year:"numeric",
-      month:"long",
-      day:"numeric"
-    });
-
-  document.getElementById("todayTime").textContent =
-    "समय: " + now.toLocaleTimeString("ne-NP");
-
-  document.getElementById("year").textContent =
-    now.getFullYear();
+const $=id=>document.getElementById(id);
+function updateDate(){
+ const now=new Date();
+ $('todayDate').textContent=new Intl.DateTimeFormat('ne-NP',{day:'numeric',month:'long',year:'numeric'}).format(now);
+ $('todayDay').textContent=new Intl.DateTimeFormat('ne-NP',{weekday:'long'}).format(now);
 }
+updateDate();setInterval(updateDate,60000);
 
-updateDate();
-setInterval(updateDate,1000);
-
-
-/* DARK MODE */
-
-function toggleDark() {
-  document.body.classList.toggle("dark");
-
-  localStorage.setItem(
-    "dsathi-dark",
-    document.body.classList.contains("dark")
-  );
+async function updateWeather(){
+ try{
+  const url='https://api.open-meteo.com/v1/forecast?latitude=28.22&longitude=83.69&current=temperature_2m,weather_code&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FKathmandu';
+  const res=await fetch(url);if(!res.ok)throw Error('weather');
+  const d=await res.json(),c=d.current;
+  $('kusmaTemp').textContent=Math.round(c.temperature_2m)+'°C';
+  const code=c.weather_code;
+  $('kusmaWeather').textContent=code===0?'खुला आकाश ☀️':[1,2,3].includes(code)?'आंशिक बदली 🌤️':[45,48].includes(code)?'कुहिरो 🌫️':code>=51&&code<=82?'वर्षा 🌧️':code>=95?'चट्याङ ⛈️':'सामान्य मौसम';
+  const hour=new Date().getHours(),idx=d.hourly.time.findIndex(t=>new Date(t).getHours()===hour);
+  $('kusmaRain').textContent=(d.hourly.precipitation_probability?.[Math.max(0,idx)]??'--')+'%';
+ }catch(e){$('kusmaTemp').textContent='उपलब्ध छैन';$('kusmaWeather').textContent='अपडेट हुन सकेन';$('kusmaRain').textContent='--';}
 }
+updateWeather();setInterval(updateWeather,15*60*1000);
 
-if(localStorage.getItem("dsathi-dark") === "true") {
-  document.body.classList.add("dark");
+/* Theme toggle */
+$('themeToggle').addEventListener('click',()=>{
+ document.body.classList.toggle('dark');
+ const dark=document.body.classList.contains('dark');
+ $('themeToggle').textContent=dark?'🌙':'☀️';
+ localStorage.setItem('dsathi_theme',dark?'dark':'light');
+});
+if(localStorage.getItem('dsathi_theme')==='dark'){document.body.classList.add('dark');$('themeToggle').textContent='🌙';}
+
+/* Pin/unpin tools */
+const PIN_KEY='dsathi_pinned_tools_v2';
+function getPins(){try{return JSON.parse(localStorage.getItem(PIN_KEY)||'[]')}catch(e){return []}}
+function setPins(a){localStorage.setItem(PIN_KEY,JSON.stringify(a))}
+function renderPins(){
+ const pins=getPins(),grid=$('pinnedGrid');grid.innerHTML='';
+ let count=0;
+ document.querySelectorAll('#allTools .tool-card').forEach(card=>{
+  const name=card.dataset.name||card.querySelector('h4').textContent;
+  const isPinned=pins.includes(name);
+  const button=card.querySelector('.pin-btn');
+  button.textContent=isPinned?'📌 पिन':'＋ पिन';
+  button.onclick=(ev)=>{ev.preventDefault();ev.stopPropagation();let p=getPins();p=p.includes(name)?p.filter(x=>x!==name):[...p,name];setPins(p);renderPins();};
+  if(isPinned){const clone=card.cloneNode(true);clone.querySelector('.pin-btn').textContent='📌 हटाउनु';clone.querySelector('.pin-btn').onclick=(ev)=>{ev.preventDefault();ev.stopPropagation();setPins(getPins().filter(x=>x!==name));renderPins();};grid.appendChild(clone);count++;}
+ });
+ $('pinnedEmpty').style.display=count?'none':'block';
 }
+renderPins();
 
-
-/* LANGUAGE BUTTON */
-
-let english = false;
-
-function toggleLanguage() {
-  english = !english;
-
-  document.getElementById("languageBtn").textContent =
-    english ? "ने" : "EN";
-
-  alert(
-    english
-    ? "English language option selected. More translations will be added in a future update."
-    : "नेपाली भाषा चयन गरियो।"
-  );
+/* Search all tools, also quick search redirects to tools list */
+function filterTools(){
+ const q=$('toolSearch').value.trim().toLocaleLowerCase();
+ let visible=0;
+ document.querySelectorAll('#allTools .tool-card').forEach(card=>{
+  const match=(card.dataset.name+' '+card.innerText).toLocaleLowerCase().includes(q);
+  card.style.display=match?'':'none';if(match)visible++;
+ });
+ $('allEmpty').style.display=visible?'none':'block';
+ $('toolCount').textContent=visible+' वटा सेवा';
 }
+$('toolSearch').addEventListener('input',filterTools);
+$('globalSearch').addEventListener('input',()=>{
+ $('toolSearch').value=$('globalSearch').value;
+ filterTools();
+ if($('globalSearch').value.trim())$('tools').scrollIntoView({behavior:'smooth'});
+});
+$('menuBtn').addEventListener('click',()=>{$('tools').scrollIntoView({behavior:'smooth'});});
 
-
-/* NAVIGATION */
-
-function goTo(id) {
-  if(id === "home") {
-    window.scrollTo({top:0,behavior:"smooth"});
-    return;
-  }
-
-  const element = document.getElementById(id);
-
-  if(element) {
-    element.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-  }
-}
-
-
-/* SERVICE SEARCH */
-
-function searchServices() {
-  const value =
-    document.getElementById("serviceSearch")
-    .value.toLowerCase();
-
-  document.querySelectorAll(".service").forEach(item => {
-    item.style.display =
-      item.innerText.toLowerCase().includes(value)
-      ? ""
-      : "none";
-  });
-}
-
-
-/* CALCULATOR */
-
-let calcValue = "0";
-
-const display =
-  document.getElementById("calcDisplay");
-
-function showCalc() {
-  display.value = calcValue;
-}
-
-function addCalc(value) {
-  if(calcValue === "0" && ![".","+","-","*","/"].includes(value)) {
-    calcValue = value;
-  } else {
-    calcValue += value;
-  }
-
-  showCalc();
-}
-
-function clearCalc() {
-  calcValue = "0";
-  showCalc();
-}
-
-function deleteCalc() {
-  calcValue = calcValue.length > 1
-    ? calcValue.slice(0,-1)
-    : "0";
-
-  showCalc();
-}
-
-function percentCalc() {
-  try {
-    if(/^[0-9.]+$/.test(calcValue)) {
-      calcValue = String(Number(calcValue) / 100);
-      showCalc();
-    }
-  } catch(e) {
-    calcValue = "Error";
-    showCalc();
-  }
-}
-
-function calculate() {
-  try {
-    if(!/^[0-9+\-*/.() ]+$/.test(calcValue)) {
-      throw new Error("Invalid");
-    }
-
-    const result = Function(
-      '"use strict"; return (' + calcValue + ')'
-    )();
-
-    if(!Number.isFinite(result)) {
-      throw new Error("Invalid result");
-    }
-
-    calcValue = String(
-      Number(result.toFixed(10))
-    );
-
-  } catch(e) {
-    calcValue = "Error";
-  }
-
-  showCalc();
-}
-
-
-/* WEATHER - KUSHMA, PARBAT */
-
-async function loadWeather() {
-  const output =
-    document.getElementById("weatherData");
-
-  const status =
-    document.getElementById("weatherStatus");
-
-  output.textContent = "मौसम जानकारी लोड हुँदैछ...";
-  status.textContent = "";
-
-  try {
-    const url =
-      "https://api.open-meteo.com/v1/forecast" +
-      "?latitude=28.23&longitude=83.69" +
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m" +
-      "&timezone=Asia%2FKathmandu";
-
-    const response = await fetch(url);
-
-    if(!response.ok) {
-      throw new Error("Weather service unavailable");
-    }
-
-    const data = await response.json();
-    const current = data.current;
-
-    output.innerHTML = `
-      🌡️ तापक्रम: ${current.temperature_2m}°C<br>
-      🤗 महसुस हुने तापक्रम: ${current.apparent_temperature}°C<br>
-      💧 आर्द्रता: ${current.relative_humidity_2m}%<br>
-      💨 हावाको गति: ${current.wind_speed_10m} km/h
-    `;
-
-    status.textContent = "मौसम जानकारी सफलतापूर्वक अपडेट भयो।";
-
-  } catch(error) {
-    output.textContent =
-      "मौसम जानकारी अहिले उपलब्ध छैन।";
-
-    status.textContent =
-      "इन्टरनेट जाँच गरी पुनः प्रयास गर्नुहोस्।";
-
-    console.error("Weather error:",error);
-  }
-}
-
-loadWeather();
-
-
-/* NEWS */
-
-const newsFeeds = {
-  nepal: [
-    "https://www.onlinekhabar.com/feed",
-    "https://ekantipur.com/rss"
-  ],
-
-  world: [
-    "https://feeds.bbci.co.uk/news/world/rss.xml"
-  ],
-
-  business: [
-    "https://feeds.bbci.co.uk/news/business/rss.xml"
-  ],
-
-  sports: [
-    "https://feeds.bbci.co.uk/sport/rss.xml"
-  ]
+/* Simple personal note stored on this device */
+$('addNote').onclick=()=>{$('noteArea').style.display=$('noteArea').style.display==='none'?'block':'none';};
+$('saveNote').onclick=()=>{
+ const val=$('noteInput').value.trim();if(!val)return;
+ localStorage.setItem('dsathi_today_note',val);$('savedNote').textContent='सेभ भयो: '+val;$('noteInput').value='';
 };
+const oldNote=localStorage.getItem('dsathi_today_note');if(oldNote)$('savedNote').textContent='आजको नोट: '+oldNote;
 
-let currentNewsCategory = "nepal";
+/* Bottom navigation active state */
+document.querySelectorAll('.bottom-nav a').forEach(a=>a.addEventListener('click',()=>{
+ document.querySelectorAll('.bottom-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+}));
 
-async function loadNews(category,button) {
-  currentNewsCategory = category;
-
-  document.querySelectorAll(".news-tabs button")
-    .forEach(btn => btn.classList.remove("active"));
-
-  if(button) button.classList.add("active");
-
-  const list = document.getElementById("newsList");
-  const status = document.getElementById("newsStatus");
-
-  list.textContent = "समाचार लोड हुँदैछ...";
-  status.textContent = "";
-
-  const feeds = newsFeeds[category];
-
-  let articles = [];
-
-  for(const feed of feeds) {
-    try {
-      const proxy =
-        "https://api.allorigins.win/raw?url=" +
-        encodeURIComponent(feed);
-
-      const response = await fetch(proxy);
-
-      if(!response.ok) continue;
-
-      const xmlText = await response.text();
-
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(
-        xmlText,
-        "text/xml"
-      );
-
-      const items = Array.from(
-        xml.querySelectorAll("item")
-      );
-
-      const parsed = items.map(item => ({
-        title:item.querySelector("title")?.textContent || "समाचार",
-        link:item.querySelector("link")?.textContent || "#",
-        date:item.querySelector("pubDate")?.textContent || ""
-      }));
-
-      articles.push(...parsed);
-
-      if(articles.length >= 10) break;
-
-    } catch(error) {
-      console.error("News feed error:",error);
-    }
+/* Own Nepali calendar: BS/AD conversion through open-source date library */
+(function(){
+ const months=['बैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुष','माघ','फागुन','चैत'];
+ const days=['आइत','सोम','मंगल','बुध','बिही','शुक्र','शनि'];
+ const nep=n=>String(n).replace(/[0-9]/g,d=>'०१२३४५६७८९'[+d]);
+ let view=null,todayBS=null;
+ function makeBS(date){return new NepaliDate(date)}
+ function getParts(obj){return {y:obj.getYear(),m:obj.getMonth(),d:obj.getDate()}}
+ function initCalendar(){
+  try{
+   if(typeof NepaliDate==='undefined')throw Error('converter missing');
+   todayBS=makeBS(new Date());view=getParts(todayBS);
+   $('bsToday').textContent='आज '+nep(todayBS.getDate())+' '+months[todayBS.getMonth()]+' '+nep(todayBS.getYear())+' (वि.सं.)';
+   drawCalendar();
+  }catch(e){$('bsToday').textContent='नेपाली मिति सेवा लोड भएन। इन्टरनेट जडान जाँच गर्नुहोस्।';$('bsCalendar').innerHTML='<p style="grid-column:1/-1;font-size:12px">मिति रूपान्तरण पुस्तकालय उपलब्ध नभएकाले पात्रो देखाउन सकिएन।</p>';}
+ }
+ function drawCalendar(){
+  const title=$('bsMonthTitle');title.textContent=months[view.m]+' '+nep(view.y);
+  const first=new NepaliDate(view.y,view.m,1).toJsDate();
+  let daysIn=32;for(let d=1;d<=32;d++){try{const dt=new NepaliDate(view.y,view.m,d);if(dt.getMonth()!==view.m||dt.getYear()!==view.y){daysIn=d-1;break;}}catch(e){daysIn=d-1;break;}}
+  const offset=first.getDay();let html=days.map((d,i)=>'<div class="cal-cell head '+(i===6?'sat':'')+'">'+d+'</div>').join('');
+  for(let i=0;i<offset;i++)html+='<div class="cal-cell" style="visibility:hidden"></div>';
+  for(let d=1;d<=daysIn;d++){
+   const ad=new NepaliDate(view.y,view.m,d).toJsDate();const dow=ad.getDay();
+   const isToday=view.y===todayBS.getYear()&&view.m===todayBS.getMonth()&&d===todayBS.getDate();
+   html+='<div class="cal-cell '+(dow===6?'sat ':'')+(isToday?'today':'')+'"><b>'+nep(d)+'</b><span class="ad-small">'+ad.getDate()+'/'+(ad.getMonth()+1)+'</span></div>';
   }
-
-  if(articles.length === 0) {
-    list.innerHTML = `
-      <p>समाचार अहिले लोड हुन सकेन।</p>
-      <p class="status">
-        समाचार वेबसाइटमा गएर ताजा समाचार पढ्न सक्नुहुन्छ।
-      </p>
-    `;
-
-    status.textContent =
-      "समाचार सेवा वा नेटवर्कमा समस्या हुन सक्छ।";
-
-    return;
-  }
-
-  list.innerHTML = "";
-
-  articles.slice(0,15).forEach(article => {
-    const item = document.createElement("div");
-    item.className = "news-item";
-
-    const link = document.createElement("a");
-    link.href = article.link;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = article.title;
-
-    const date = document.createElement("small");
-    date.textContent = article.date;
-
-    item.appendChild(link);
-    item.appendChild(date);
-
-    list.appendChild(item);
-  });
-
-  status.textContent =
-    "समाचार अपडेट भयो। समाचारको पूरा विवरणका लागि शीर्षक खोल्नुहोस्।";
-}
-
-function refreshNews() {
-  loadNews(currentNewsCategory);
-}
-
-loadNews("nepal");
-
-
-/* CONNECTION STATUS */
-
-window.addEventListener("offline",() => {
-  console.log("D SATHI: Internet disconnected");
-});
-
-window.addEventListener("online",() => {
-  console.log("D SATHI: Internet connected");
-});
+  $('bsCalendar').innerHTML=html;
+ }
+ function shiftMonth(delta){let m=view.m+delta,y=view.y;if(m<0){m=11;y--}if(m>11){m=0;y++}view={y,m,d:1};drawCalendar()}
+ $('prevBsMonth').onclick=()=>shiftMonth(-1);$('nextBsMonth').onclick=()=>shiftMonth(1);$('bsTodayBtn').onclick=()=>{view=getParts(todayBS);drawCalendar()};
+ initCalendar();
+})();
+/* Local birthday / anniversary reminders */
+function loadReminders(){let a=[];try{a=JSON.parse(localStorage.getItem('dsathi_reminders')||'[]')}catch(e){}$('reminderList').innerHTML=a.map((x,i)=>'<div class="reminder-item"><span>🎉 '+x.name+' — '+x.date+'</span><button data-del-rem="'+i+'" aria-label="हटाउनुहोस्">✕</button></div>').join('')||'<small>अहिलेसम्म सम्झना थपिएको छैन।</small>';document.querySelectorAll('[data-del-rem]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.delRem,1);localStorage.setItem('dsathi_reminders',JSON.stringify(a));loadReminders()})}
+$('addReminder').onclick=()=>{const name=$('reminderName').value.trim(),date=$('reminderDate').value;if(!name||!date){alert('नाम र मिति दुवै भर्नुहोस्।');return}let a=[];try{a=JSON.parse(localStorage.getItem('dsathi_reminders')||'[]')}catch(e){}a.push({name,date});localStorage.setItem('dsathi_reminders',JSON.stringify(a));$('reminderName').value='';$('reminderDate').value='';loadReminders()};loadReminders();
+/* General-interest horoscope text, not a prediction */
+const rashis=[['♈','मेष','आज नयाँ कुरा सिक्ने अवसर मिल्न सक्छ।'],['♉','वृष','काममा धैर्य र नियमितता उपयोगी हुनेछ।'],['♊','मिथुन','कुराकानी गर्दा स्पष्टता राख्नुहोस्।'],['♋','कर्कट','परिवारसँग समय बिताउनु राम्रो हुनेछ।'],['♌','सिंह','आफ्नो काम योजनाबद्ध रूपमा अघि बढाउनुहोस्।'],['♍','कन्या','सानो विवरणमा ध्यान दिनुहोस्।'],['♎','तुला','सन्तुलित निर्णय लिन समय दिनुहोस्।'],['♏','वृश्चिक','अधुरा काम पूरा गर्ने प्रयास गर्नुहोस्।'],['♐','धनु','नयाँ विचारले प्रेरणा दिन सक्छ।'],['♑','मकर','लक्ष्यमा निरन्तरता राख्नुहोस्।'],['♒','कुम्भ','सहकार्यबाट राम्रो नतिजा आउन सक्छ।'],['♓','मीन','आराम र कामबीच सन्तुलन राख्नुहोस्।']];
+$('rashiGrid').innerHTML=rashis.map(r=>'<div class="rashi-card"><b>'+r[0]+' '+r[1]+'</b>'+r[2]+'</div>').join('');
+/* Safe calculator: accepts only arithmetic characters; no eval() */
+let calc='0';const display=$('calcDisplay');function showCalc(){display.value=calc}
+document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.calc;if(v==='AC')calc='0';else if(v==='DEL')calc=calc.length>1?calc.slice(0,-1):'0';else if(v==='='){try{if(!/^[0-9+*/%.() -]+$/.test(calc))throw Error();const result=Function('"use strict";return ('+calc+')')();if(!Number.isFinite(result))throw Error();calc=String(Math.round((result+Number.EPSILON)*1e10)/1e10)}catch(e){calc='त्रुटि'}}else calc=calc==='0'&&/[0-9.]/.test(v)?v:calc+v;showCalc()}));
+$('adminInfoBtn').onclick=()=>{$('adminInfo').hidden=!$('adminInfo').hidden};
 
 </script>
-
 </body>
 </html>
