@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b4e">
+<title>D SATHI | Admin Control Center</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172b4d;
+}
+header{
+ background:#102b4e;
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+header h2{margin:0}
+header p{margin:7px 0 0;color:#cbd5e1}
+.container{
+ max-width:1000px;
+ margin:25px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:15px;
+ box-shadow:0 4px 18px #0001;
+ margin-bottom:18px;
+}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ margin:8px 0;
+ font-size:15px;
+}
+button{
+ border:0;
+ padding:13px 18px;
+ border-radius:9px;
+ background:#102b4e;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#1765a0}
+.login{
+ max-width:420px;
+ margin:55px auto;
+}
+.hidden{display:none!important}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+.stat{
+ background:#102b4e;
+ color:white;
+ padding:22px;
+ border-radius:13px;
+}
+.stat h3{margin:0 0 10px}
+.stat p{color:#dbeafe;font-size:14px}
+.menu{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-bottom:18px;
+}
+.menu button{background:#1765a0}
+.menu button.active{background:#102b4e}
+.status{
+ padding:12px;
+ background:#ecfdf5;
+ color:#047857;
+ border-radius:8px;
+ margin:12px 0;
+}
+.error{
+ padding:12px;
+ background:#fee2e2;
+ color:#b91c1c;
+ border-radius:8px;
+ margin:12px 0;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🇳🇵 D SATHI</h2>
+<p>Developer Secure Control Center</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginBox" class="card login">
+<h2>🔐 Admin Login</h2>
+<p>Authorized Developer Only</p>
+
+<input type="email" id="email" placeholder="Admin Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()" style="width:100%">
+LOGIN SECURELY
+</button>
+
+<div id="message"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+<div class="card">
+<h2>नमस्कार, Developer 👋</h2>
+<p>D SATHI Admin Dashboard मा स्वागत छ।</p>
+<div class="status" id="adminStatus">
+Admin verification pending...
+</div>
+<button onclick="logout()">LOGOUT</button>
+</div>
+
+<div class="grid">
+
+<div class="stat">
+<h3>📰 News</h3>
+<p>News Management</p>
+</div>
+
+<div class="stat">
+<h3>📅 Nepali Calendar</h3>
+<p>Calendar Management</p>
+</div>
+
+<div class="stat">
+<h3>📢 Advertisement</h3>
+<p>Notice & Ads</p>
+</div>
+
+<div class="stat">
+<h3>👥 Users</h3>
+<p>User Management</p>
+</div>
+
+<div class="stat">
+<h3>🛡️ Security</h3>
+<p>Admin Security</p>
+</div>
+
+<div class="stat">
+<h3>⚙️ Settings</h3>
+<p>App Settings</p>
+</div>
+
+</div>
+
+<div class="card">
+<h3>🛠️ Developer Control</h3>
+
+<div class="menu">
+<button onclick="showSection('news')">News</button>
+<button onclick="showSection('calendar')">Calendar</button>
+<button onclick="showSection('ads')">Advertisement</button>
+<button onclick="showSection('security')">Security</button>
+</div>
+
+<div id="sectionContent">
+<h3>Welcome to D SATHI Control Center</h3>
+<p>Admin authentication सफल भयो।</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<footer>
+D SATHI NEW | Developed by Dilip Rimal
+</footer>
+
+<script>
+
+// SUPABASE CONFIGURATION
+const SUPABASE_URL =
+"https://detosmkegahalhzqqvxo.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_TxIShcU-O9aA59WO62ywmw_s7N26RbW";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+// LOGIN
+async function login(){
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("message");
+
+ if(!email || !password){
+  msg.innerHTML='<div class="error">Email र Password राख्नुहोस्।</div>';
+  return;
+ }
+
+ msg.innerHTML="Login भइरहेको छ...";
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email:email,
+  password:password
+ });
+
+ if(error){
+  msg.innerHTML='<div class="error">Login असफल: '+escapeHTML(error.message)+'</div>';
+  return;
+ }
+
+ await verifyAdmin(data.user);
+}
+
+// ADMIN VERIFICATION
+async function verifyAdmin(user){
+
+ const msg=document.getElementById("message");
+
+ const {data,error}=await db
+ .from("admin_users")
+ .select("user_id,role")
+ .eq("user_id",user.id)
+ .eq("role","admin")
+ .maybeSingle();
+
+ if(error || !data){
+  await db.auth.signOut();
+  msg.innerHTML='<div class="error">Admin अनुमति छैन।</div>';
+  return;
+ }
+
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+
+ document.getElementById("adminStatus").innerHTML=
+ "✅ Admin Verified | Secure Connection Active";
+}
+
+// LOGOUT
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+// NAVIGATION
+function showSection(section){
+
+ const content=document.getElementById("sectionContent");
+
+ const sections={
+ news:"📰 News Management<br><br>समाचार व्यवस्थापनको Database अर्को चरणमा जोडिनेछ।",
+ calendar:"📅 Nepali Calendar<br><br>आफ्नै नेपाली पात्रो व्यवस्थापन अर्को चरणमा जोडिनेछ।",
+ ads:"📢 Advertisement<br><br>विज्ञापन व्यवस्थापन अर्को चरणमा जोडिनेछ।",
+ security:"🛡️ Security Center<br><br>Admin authentication र RLS सुरक्षा सक्रिय छन्।"
+ };
+
+ content.innerHTML="<h3>"+sections[section]+"</h3>";
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+// CHECK EXISTING SESSION
+async function checkSession(){
+
+ const {data}=await db.auth.getSession();
+
+ if(data.session){
+  await verifyAdmin(data.session.user);
+ }
+}
+
+checkSession();
+
+</script>
+</body>
+</html>
