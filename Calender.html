@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0753cf">
+<title>D SATHI | नेपाली पात्रो</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#0754d5;--deep:#073b9d;--line:#8bb9f4;--ink:#071c50;--pale:#eef5ff}
+body{margin:0;background:#dceaff;color:var(--ink);font-family:"Noto Sans Devanagari","Nirmala UI",Arial,sans-serif}
+.page{max-width:1200px;margin:auto;background:linear-gradient(145deg,#e8f2ff,#fff 45%,#d8e9ff);padding:7px;overflow:hidden}
+header{height:120px;border-radius:18px 18px 0 0;color:white;background:linear-gradient(110deg,#0039a9,#0878ff 48%,#00358e);display:flex;align-items:center;justify-content:space-between;padding:12px 24px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#b9d9ff66),radial-gradient(ellipse at 30% 100%,#fff8 0,transparent 45%);pointer-events:none}
+.brand,.headtitle,.menu{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(24px,4vw,48px);line-height:1}
+.logo{font-size:62px;color:#fff;text-shadow:0 2px 5px #001c75}
+.brand small{display:block;font-size:clamp(12px,1.8vw,22px);margin-top:7px}
+.headtitle{font-size:clamp(25px,4vw,48px);font-weight:900;text-shadow:0 2px 4px #00266b}
+.flag{font-size:36px}
+.menu{font-size:42px;font-weight:bold}
+.mountain{position:absolute;bottom:-7px;left:0;width:100%;height:35px;background:linear-gradient(135deg,transparent 15%,#cde6ff 16% 19%,transparent 20%) 0 0/80px 40px repeat-x;opacity:.8}
+.topgrid{display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:7px;margin-top:6px}
+.panel{border:3px solid var(--line);border-radius:23px;background:linear-gradient(150deg,#fff,#e8f1ff);box-shadow:0 2px 5px #154b9c40;overflow:hidden}
+.panel h2{margin:0;padding:8px 10px;text-align:center;color:#0642a7;font-size:clamp(16px,2.2vw,25px);font-weight:900;background:linear-gradient(#fff,#d6e6ff)}
+.today{padding:10px 14px;text-align:center;font-size:clamp(15px,2vw,23px);font-weight:800}
+.today .date{font-size:clamp(19px,2.5vw,29px);color:#111;margin:10px 0}
+.pill{background:linear-gradient(90deg,#0642b7,#1673e8);color:#fff;border-radius:30px;padding:6px 24px;display:inline-block}
+.details{text-align:left;padding:12px 22px;font-size:clamp(16px,2vw,23px);font-weight:800;line-height:1.65}
+.monthbar{background:linear-gradient(90deg,#073caa,#075bdc);color:#fff;padding:8px;display:flex;align-items:center;justify-content:space-between;font-size:clamp(20px,2.5vw,30px);font-weight:900}
+.arrow{border:0;border-radius:50%;width:39px;height:39px;color:white;background:#0877ff;font-size:25px;cursor:pointer;box-shadow:inset 0 0 4px #fff}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.weekdays{background:#0753c8;color:white;font-weight:900;font-size:clamp(12px,1.6vw,19px);padding:6px 0}
+.calendar button{border:1px solid #c6d9f5;background:#fff;color:#101c3a;min-height:clamp(39px,5vw,56px);font-size:clamp(16px,2vw,23px);font-weight:800;cursor:pointer}
+.calendar button.selected{background:#e51e2a;color:#fff;border-radius:50%;width:48px;height:48px;min-height:0;justify-self:center;align-self:center}
+.engdate{padding:8px 10px;text-align:center;font-size:clamp(18px,2.4vw,28px);font-weight:900;color:#082d79}
+.engdate small{display:block;font-size:clamp(14px,1.7vw,20px);color:#0642a7}
+.sunrow{display:flex;justify-content:space-around;align-items:center;border-top:1px solid #d1e1f7;padding:10px 5px;font-size:clamp(16px,2vw,23px);font-weight:900}
+.sun{font-size:42px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:7px 3px}
+.tab{border:2px solid #a7c9f7;border-radius:22px;background:linear-gradient(#fff,#dceaff);padding:10px 5px;text-align:center;font-size:clamp(16px,2.2vw,25px);font-weight:900;color:#063b99}
+.tab.active{background:linear-gradient(110deg,#0640b4,#0872f4);color:white}
+.zodiac{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 3px}
+.sign{border:2px solid #a4c6f6;border-radius:20px;background:linear-gradient(#fff,#e6efff);min-height:174px;text-align:center;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.symbol{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:45px;font-weight:bold;text-shadow:0 2px 4px #3338;border:4px solid #fff;box-shadow:0 1px 5px #345}
+.sign b{font-size:clamp(16px,2vw,22px);margin:4px 0}
+.sign p{font-size:clamp(13px,1.55vw,18px);line-height:1.25;margin:0;font-weight:700}
+.red{background:radial-gradient(circle,#ff7777,#d90016)}.green{background:radial-gradient(circle,#7cff7c,#008b37)}.orange{background:radial-gradient(circle,#ffd36d,#ed7800)}.blue{background:radial-gradient(circle,#4fc5ff,#0341bc)}.purple{background:radial-gradient(circle,#f18aff,#7900bc)}
+.lower{display:grid;grid-template-columns:1.1fr 1fr .92fr;gap:7px;margin:7px 3px}
+.lower .panel{min-height:230px}
+.lower h2{font-size:clamp(17px,2.2vw,26px);color:#0642aa}
+.rows{padding:8px 12px;font-size:clamp(14px,1.7vw,20px);font-weight:800;line-height:1.55}
+.rows div{border-bottom:1px solid #d3e2f8;padding:3px 0}
+footer{margin-top:8px;min-height:90px;border-radius:22px;background:linear-gradient(100deg,#0038a5,#0872ef,#003b9c);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;font-size:clamp(16px,2.6vw,29px);font-weight:900}
+footer strong{color:#ffd62f}
+@media(max-width:700px){
+ .page{padding:4px}.topgrid{grid-template-columns:1fr 1.12fr 1fr;gap:4px}
+ header{height:90px;padding:8px}.logo{font-size:36px}.flag{font-size:22px}.menu{font-size:30px}
+ .panel{border-width:2px;border-radius:15px}.today{padding:5px 3px}.details{padding:6px;font-size:12px}
+ .monthbar{padding:4px}.arrow{width:28px;height:28px;font-size:18px}.weekdays{font-size:10px}
+ .calendar button{min-height:33px;font-size:14px}.calendar button.selected{width:32px;height:32px}
+ .engdate{font-size:14px;padding:5px 2px}.engdate small{font-size:11px}.sunrow{font-size:12px;padding:5px 1px}.sun{font-size:24px}
+ .tabs{gap:3px}.tab{border-radius:12px;padding:7px 2px;font-size:12px}
+ .zodiac{grid-template-columns:repeat(3,1fr);gap:4px}.sign{min-height:145px;border-radius:13px;padding:6px 3px}
+ .symbol{width:58px;height:58px;font-size:34px}.sign b{font-size:16px}.sign p{font-size:13px}
+ .lower{grid-template-columns:1fr;gap:5px}.lower .panel{min-height:0}.rows{font-size:14px}
+ footer{padding:10px;font-size:14px;min-height:65px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+ <div class="brand"><span class="logo">❀</span><div>D SATHI<small>सधैं तपाईंको साथी</small></div></div>
+ <div class="headtitle">🇳🇵 नेपाली पात्रो 🇳🇵</div><div class="menu">☰</div>
+ <div class="mountain"></div>
+</header>
+<section class="topgrid">
+ <div class="panel">
+  <h2>आजको नेपाली मिति (वि.सं.)</h2>
+  <div class="today"><div class="date">बुधबार, २०८३ मंसिर १६ गते</div><span class="pill">मंसिर महिना</span></div>
+  <div class="details">तिथि :　शुक्ल पक्ष दशमी<br>नक्षत्र :　अनुराधा<br>चन्द्रमास :　मंसिर</div>
+ </div>
+ <div class="panel">
+  <div class="monthbar"><button class="arrow" onclick="changeMonth(-1)">‹</button><span id="month">मंसिर २०८३</span><button class="arrow" onclick="changeMonth(1)">›</button></div>
+  <div class="weekdays"><span>आइत</span><span>सोम</span><span>मंगल</span><span>बुध</span><span>बिही</span><span>शुक्र</span><span>शनि</span></div>
+  <div class="calendar" id="calendar"></div>
+ </div>
+ <div class="panel">
+  <h2>Today's Date (ई.सं.)</h2>
+  <div class="engdate">Wednesday,<br>2 December 2026</div>
+  <div class="sunrow"><span class="sun">🌅</span><span>सूर्योदय<br>06:16 AM</span></div>
+  <div class="sunrow"><span class="sun">🌇</span><span>सूर्यास्त<br>05:26 PM</span></div>
+ </div>
+</section>
+<div class="tabs"><div class="tab active">⭐ दैनिक राशिफल</div><div class="tab">▤ साप्ताहिक राशिफल</div><div class="tab">☾ मासिक राशिफल</div></div>
+<section class="zodiac" id="zodiac">
+ <div class="sign"><span class="symbol red">♈</span><b>मेष</b><p>आत्मविश्वास बढ्नेछ।</p></div>
+ <div class="sign"><span class="symbol green">♉</span><b>वृष</b><p>आर्थिक लाभको सम्भावना छ।</p></div>
+ <div class="sign"><span class="symbol orange">♊</span><b>मिथुन</b><p>नयाँ अवसर मिल्नेछ।</p></div>
+ <div class="sign"><span class="symbol blue">♋</span><b>कर्कट</b><p>मानसिक शान्ति मिल्नेछ।</p></div>
+ <div class="sign"><span class="symbol orange">♌</span><b>सिंह</b><p>भाग्य साथ दिनेछ।</p></div>
+ <div class="sign"><span class="symbol green">♍</span><b>कन्या</b><p>मेहनतको फल मिल्नेछ।</p></div>
+ <div class="sign"><span class="symbol blue">♎</span><b>तुला</b><p>सम्बन्धमा सुधार आउनेछ।</p></div>
+ <div class="sign"><span class="symbol purple">♏</span><b>वृश्चिक</b><p>सफलताको योग छ।</p></div>
+ <div class="sign"><span class="symbol red">♐</span><b>धनु</b><p>यात्रा र भ्रमणको योग छ।</p></div>
+ <div class="sign"><span class="symbol blue">♑</span><b>मकर</b><p>कार्यसम्पादनमा सफलता मिल्नेछ।</p></div>
+ <div class="sign"><span class="symbol blue">♒</span><b>कुम्भ</b><p>आम्दानी बढ्नेछ।</p></div>
+ <div class="sign"><span class="symbol blue">♓</span><b>मीन</b><p>मन शान्त रहनेछ।</p></div>
+</section>
+<section class="lower">
+ <div class="panel"><h2>🎉 चाडपर्व तथा बिदा</h2><div class="rows">
+  <div>🎭　दशैं　-　आश्विन अन्तिम–कार्तिक १</div><div>🪔　तिहार　-　कार्तिक १५–१७</div><div>☀️　छठ　-　कार्तिक २०</div><div>⚖️　तीज　-　भाद्र १५</div><div>🪁　माघे संक्रान्ति　-　माघ १</div>
+ </div></div>
+ <div class="panel"><h2>卐　शुभ साइत</h2><div class="rows">
+  <div>●　विवाहको साइत : बिहान ११:४५ – १:१५</div><div>●　गृह प्रवेश : दिउँसो १२:०० – ३:००</div><div>●　व्यापार शुभारम्भ : बिहान ९:३० – ११:३०</div>
+ </div></div>
+ <div class="panel"><h2>ℹ️　अन्य जानकारी</h2><div class="rows">
+  <div>▸　राहुकाल : दिउँसो १२:३० – २:००</div><div>▸　आजको तिथि : शुक्ल दशमी</div><div>▸　पक्ष : शुक्ल पक्ष</div><div>▸　नक्षत्र : अनुराधा</div><div>▸　मिति रूपान्तरण : वि.सं. २०८३ ↔ ई.सं. २०२६</div>
+ </div></div>
+</section>
+<footer><span>🇳🇵　D SATHI – परम्परा, संस्कृति र प्रविधिको संगम</span><strong>｜ जय श्री कृष्ण ｜</strong><span>🏔️</span></footer>
+</div>
+<script>
+const months=[{name:"मंसिर २०८३",days:30,start:0},{name:"पुष २०८३",days:29,start:2},{name:"माघ २०८३",days:30,start:3},{name:"फागुन २०८३",days:29,start:5},{name:"चैत २०८३",days:30,start:6}];
+let mi=0;
+function draw(){
+ const m=months[mi];document.getElementById("month").textContent=m.name;
+ const el=document.getElementById("calendar");el.innerHTML="";
+ for(let i=0;i<m.start;i++){let blank=document.createElement("span");blank.style.border="1px solid #d4e2f6";blank.style.background="#f7faff";el.appendChild(blank)}
+ for(let d=1;d<=m.days;d++){let b=document.createElement("button");b.textContent=d.toLocaleString("ne-NP");if(mi===0&&d===16)b.className="selected";b.onclick=()=>{document.querySelectorAll(".calendar button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};el.appendChild(b)}
+}
+function changeMonth(n){mi=(mi+n+months.length)%months.length;draw()}
+draw();
+</script>
+</body>
+</html>
