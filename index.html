@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="D SATHI - नेपालको आफ्नै डिजिटल साथी">
-<link rel="manifest" href="./manifest.json"><title>D SATHI | नेपालको आफ्नै डिजिटल साथी</title>
+<title>D SATHI | नेपालको आफ्नै डिजिटल साथी</title>
 <style>
 :root{--bg:#f4f6ff;--surface:#fff;--ink:#17233d;--muted:#78839a;--line:#e8ebf4;--blue:#2465e8;--teal:#16a995;--shadow:0 9px 24px rgba(45,66,112,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;padding-bottom:84px}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
@@ -28,12 +28,13 @@ body.dark{--bg:#101827;--ink:#edf3ff;--muted:#a8b4c8;--line:#344257;background:v
 
 .live-data-panel{margin:-8px 15px 18px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
 .live-data-title{font-size:14px;font-weight:800;margin:0 0 9px}.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.fx-item{background:#f2f6fc;border-radius:11px;padding:9px 6px;text-align:center}.fx-item small{display:block;color:var(--muted);font-size:10px}.fx-item b{display:block;font-size:12px;margin-top:4px}.live-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.live-links a{font-size:11px;font-weight:800;color:#1744b9;background:#eaf0ff;border-radius:18px;padding:8px 10px}.live-feed{margin-top:12px}.live-feed-item{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5}.live-feed-item:last-child{border:0}.live-feed-item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.patro-live{padding:12px;border-radius:12px;background:#eef6ff;color:#1b365d;line-height:1.7;font-size:12px;margin-top:12px}.patro-event{display:block;color:#a13d16;font-size:9px;margin-top:2px;line-height:1.2}body.dark .live-data-panel{background:#1c293c;color:#edf3ff}body.dark .fx-item{background:#29384f;color:#edf3ff}body.dark .live-links a{background:#34445d;color:#dce8ff}body.dark .patro-live{background:#29384f;color:#edf3ff}
+.ticker{overflow:hidden;white-space:nowrap}.ticker>span{display:inline-block;padding-left:100%;animation:dsTick 30s linear infinite}@keyframes dsTick{to{transform:translateX(-100%)}}
 </style></head><body>
 <header class="topbar"><a class="brand" href="#home"><span class="brand-mark">D</span><span>D Sathi</span></a><div class="header-actions"><select class="lang-select" id="language" aria-label="भाषा"><option>नेपाली</option><option>English</option><option>हिन्दी</option></select><button class="icon-btn" id="themeToggle">☀️</button><button class="menu-btn" id="menuBtn">☰</button></div></header>
 <div class="langbar"><button>English</button><button class="active">• नेपाली</button><button>हिन्दी</button></div>
 <section class="hero" id="home"><span class="hero-kicker">🇳🇵 D SATHI DIGITAL SERVICES</span><div class="hero-row"><div><h1>सेवा तथा उपकरणहरू</h1><p>डिजिटल सेवाहरू, दैनिक उपयोगिता र व्यावहारिक टुल्सहरू — सबै एकै ठाउँमा।</p></div><div class="hero-symbol">▦</div></div></section>
 <section id="publicNotices" aria-live="polite"></section><section id="publicAds" aria-label="विज्ञापन"></section>
-<div class="live-strip"><marquee scrollamount="4">🟢 LIVE &nbsp; 📅 आज: <b id="todayDate">लोड हुँदैछ...</b> &nbsp; 📆 <b id="todayDay">लोड हुँदैछ...</b> &nbsp; 📍 मौसम: <b>कुश्मा, पर्वत</b> &nbsp; 🌡️ <b id="kusmaTemp">लोड हुँदैछ...</b> &nbsp; 🌤️ <b id="kusmaWeather">मौसम अपडेट</b> &nbsp; 🌧️ वर्षा: <b id="kusmaRain">--</b></marquee></div>
+<div class="live-strip"><div class="ticker"><span>🟢 LIVE &nbsp; 📅 आज: <b id="todayDate">लोड हुँदैछ...</b> &nbsp; 📆 <b id="todayDay">लोड हुँदैछ...</b> &nbsp; 📍 मौसम: <b>कुश्मा, पर्वत</b> &nbsp; 🌡️ <b id="kusmaTemp">लोड हुँदैछ...</b> &nbsp; 🌤️ <b id="kusmaWeather">मौसम अपडेट</b> &nbsp; 🌧️ वर्षा: <b id="kusmaRain">--</b></span></div></div>
 <div class="search-wrap"><span class="search-icon">🔍</span><input id="globalSearch" type="search" placeholder="सेवा, समाचार वा टुल्स खोज्नुहोस्..."></div>
 <div class="quick-row"><a class="quick-chip" href="#patro">📅 हाम्रो पात्रो</a><a class="quick-chip" href="#tools">🧰 उपकरण</a><a class="quick-chip" href="#moneyTools">💰 पैसा</a><a class="quick-chip" href="#market">🪙 सुन–चाँदी</a><a class="quick-chip" href="#market">💱 विदेशी मुद्रा</a><a class="quick-chip" href="#news">📰 समाचार</a></div>
 <div class="market-ticker" id="market"><div class="market-item"><span class="market-icon">Au</span><small>सुन</small><strong><a href="https://www.fenegosida.org/" target="_blank" rel="noopener">FENEGOSIDA दर ↗</a></strong></div><div class="market-item"><span class="market-icon">Ag</span><small>चाँदी</small><strong><a href="https://www.fenegosida.org/" target="_blank" rel="noopener">FENEGOSIDA दर ↗</a></strong></div><div class="market-item"><span class="market-icon">$</span><small>डलर</small><strong id="usdTicker">दर लोड हुँदैछ…</strong></div></div>
@@ -82,9 +83,9 @@ body.dark{--bg:#101827;--ink:#edf3ff;--muted:#a8b4c8;--line:#344257;background:v
 <button class="admin-btn" id="adminLogoutBtn">Logout</button></div><div id="adminMessage" class="admin-message">Admin लगइन गर्न आफ्नो अधिकृत Supabase Auth खाता प्रयोग गर्नुहोस्।</div></section>
 <section class="content-card" id="feedbackForm"><h2>💬 सुझाव तथा प्रतिक्रिया</h2><p class="admin-small">D SATHI सुधार गर्न आफ्नो सुझाव पठाउनुहोस्।</p><input class="admin-input" id="feedbackName" placeholder="तपाईंको नाम (वैकल्पिक)" maxlength="80"><textarea class="admin-input" id="feedbackText" placeholder="आफ्नो सुझाव लेख्नुहोस्..." rows="3" maxlength="2000"></textarea><button class="admin-btn" id="sendFeedback">प्रतिक्रिया पठाउनुहोस्</button><div id="feedbackStatus" class="admin-message" style="display:none"></div></section>
 <section class="content-card" id="games"><h2>🎮 गेमिङ जोन</h2><p>Game Kingdom र अन्य खेलहरू।</p><a class="quick-chip" href="https://dlprml-byte.github.io/GAME-KINGDOM/" target="_blank" rel="noopener">Game Kingdom खोल्नुहोस् ↗</a></section>
-<section class="content-card" id="account"><h2>👤 D SATHI खाता</h2><p>D SATHI प्रयोग गर्नुभएकोमा धन्यवाद।</p><a class="quick-chip" href="mailto:dlprml@gmail.com">Developer लाई सम्पर्क गर्नुहोस्</a><a class="quick-chip" href="#adminPanel">🔐 Admin Panel</a></section>
+<section class="content-card" id="account"><h2>👤 D SATHI खाता</h2><p>D SATHI प्रयोग गर्नुभएकोमा धन्यवाद।</p><a class="quick-chip" href="mailto:dlprml@gmail.com">Developer लाई सम्पर्क गर्नुहोस्</a></section>
 <!-- Developer Profile सधैँ सबैभन्दा अन्तिममा -->
-<section class="developer-section" id="developer"><span class="dev-label">🇳🇵 APP DEVELOPER</span><img src="./dilip-rimal.jpg" alt="D SATHI Developer" class="dev-photo" id="developerPhoto"><div class="dev-fallback" id="devFallback">D</div><h2>Dilip Rimal</h2><p>Founder & Developer of D SATHI</p><p>नेपालको आफ्नै डिजिटल साथी निर्माण गर्ने प्रयास।</p><a class="dev-email" href="mailto:dlprml@gmail.com">✉️ dlprml@gmail.com</a><div class="dev-social"><a href="mailto:dlprml@gmail.com">Contact Developer</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></div><p style="margin-top:18px">Made with ❤️ in Nepal</p></section>
+<section class="developer-section" id="developer"><span class="dev-label">🇳🇵 APP DEVELOPER</span><img src="./dilip_rimal.jpg" alt="D SATHI Developer" class="dev-photo" id="developerPhoto"><div class="dev-fallback" id="devFallback">D</div><h2>Dilip Rimal</h2><p>Founder & Developer of D SATHI</p><p>नेपालको आफ्नै डिजिटल साथी निर्माण गर्ने प्रयास।</p><a class="dev-email" href="mailto:dlprml@gmail.com">✉️ dlprml@gmail.com</a><div class="dev-social"><a href="mailto:dlprml@gmail.com">Contact Developer</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></div><p style="margin-top:18px">Made with ❤️ in Nepal</p></section>
 <footer><strong>D SATHI 🇳🇵</strong><br>नेपालको आफ्नै डिजिटल साथी<br>© 2026 D SATHI</footer>
 <nav class="bottom-nav"><a href="#home" class="active"><span class="nav-icon">⌂</span><span>गृहपृष्ठ</span></a><a href="#patro"><span class="nav-icon">▦</span><span>पात्रो</span></a><a href="#tools"><span class="nav-icon">▣</span><span>सेवाहरू</span></a><a href="#games"><span class="nav-icon">🎮</span><span>खेलहरू</span></a><a href="#account"><span class="nav-icon">♟</span><span>खाता</span></a></nav>
 <script src="https://cdn.jsdelivr.net/npm/nepali-date-converter@3.4.2/dist/nepali-date-converter.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -199,4 +200,70 @@ setTimeout(loadPatroLive,700);$('prevBsMonth').addEventListener('click',()=>setT
 loadLiveNews();setInterval(loadLiveNews,15*60*1000);
 
 initAdmin();
-</script></body></html>
+</script><script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var safe=function(u){try{var x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}};
+var nep=function(n){return String(n).replace(/[0-9]/g,function(d){return "०१२३४५६७८९"[+d]})};
+
+/* 5. Rashifal: har din farak (manoranjan ko lagi) */
+var rashis=[["♈","मेष"],["♉","वृष"],["♊","मिथुन"],["♋","कर्कट"],["♌","सिंह"],["♍","कन्या"],["♎","तुला"],["♏","वृश्चिक"],["♐","धनु"],["♑","मकर"],["♒","कुम्भ"],["♓","मीन"]];
+var texts=["आज धैर्य राख्दा काम सजिलो हुन्छ।","नयाँ अवसर आउन सक्छ, तयार रहनुहोस्।","परिवार वा साथीसँग राम्रो कुराकानी हुनेछ।","खर्च सोचविचार गरेर गर्नुहोस्।","अधुरा काम आज पूरा गर्ने मौका छ।","स्वास्थ्यमा ध्यान दिनुहोस्, आराम पनि गर्नुहोस्।","सहकार्यबाट राम्रो नतिजा आउन सक्छ।","नयाँ कुरा सिक्न राम्रो दिन हो।","आफ्नो लक्ष्यमा निरन्तरता राख्नुहोस्।","सानो सफलताले हौसला दिनेछ।","पुराना साथीसँग सम्पर्क हुन सक्छ।","योजना बनाएर अघि बढ्दा फाइदा हुन्छ।"];
+function drawRashi(){
+  var g=$("rashiGrid");if(!g)return;
+  var day=Math.floor((Date.now()+20700000)/864e5);
+  g.innerHTML=rashis.map(function(r,i){return '<div class="rashi-card"><b>'+r[0]+" "+r[1]+"</b>"+texts[(day*7+i*5)%texts.length]+"</div>"}).join("");
+  var p=g.previousElementSibling;
+  if(p&&!p.dataset.done){
+    p.dataset.done="1";
+    p.insertAdjacentHTML("afterend",'<a class="quick-chip" href="https://www.hamropatro.com/rashifal" target="_blank" rel="noopener" style="display:inline-block;margin:6px 0 10px">आजको असली राशिफल (Hamro Patro) ↗</a>');
+    p.textContent="यी वाक्य हरेक दिन बदलिन्छन् र मनोरञ्जनका लागि मात्र हुन्।";
+  }
+}
+drawRashi();setInterval(drawRashi,600000);
+
+/* 6. Samachar: cache bata turuntai, ani fast refresh (5 min) */
+var FEEDS=[["Onlinekhabar","https://www.onlinekhabar.com/feed"],["Google News","https://news.google.com/rss?hl=ne&gl=NP&ceid=NP:ne"]];
+var KEY="dsathi_news_v3";
+function ago(t){
+  var m=Math.max(0,Math.round((Date.now()-t)/60000));
+  if(m<1)return "भर्खरै";
+  if(m<60)return nep(m)+" मिनेट अघि";
+  var h=Math.round(m/60);
+  if(h<24)return nep(h)+" घण्टा अघि";
+  return nep(Math.round(h/24))+" दिन अघि";
+}
+function paint(items,note){
+  var box=$("liveNewsFeed");if(!box||!items.length)return;
+  box.innerHTML='<div class="section-head"><h2>📰 ताजा समाचार</h2><small>'+esc(note||"")+"</small></div>"+
+  items.map(function(x){
+    return '<div class="live-feed-item"><a href="'+esc(safe(x.l)||"https://www.onlinekhabar.com/")+'" target="_blank" rel="noopener"><b>'+esc(x.t)+'</b></a><small>'+esc(x.s)+" · "+(x.d?ago(x.d):"")+"</small></div>";
+  }).join("");
+}
+function getFeed(f){
+  return fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(f[1])).then(function(r){return r.json()}).then(function(j){
+    if(j.status!=="ok"||!j.items)throw 0;
+    return j.items.map(function(x){return {t:x.title,l:x.link,s:f[0],d:Date.parse(String(x.pubDate).replace(" ","T")+"Z")||0}});
+  });
+}
+function loadNews(){
+  return Promise.allSettled(FEEDS.map(getFeed)).then(function(res){
+    var all=[];res.forEach(function(r){if(r.status==="fulfilled")all=all.concat(r.value)});
+    if(!all.length)return;
+    var seen={};
+    all=all.filter(function(x){var k=x.t.slice(0,40);if(seen[k])return false;seen[k]=1;return true}).sort(function(a,b){return b.d-a.d}).slice(0,10);
+    try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
+    var n=new Date();
+    paint(all,"अपडेट: "+nep(String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")));
+  });
+}
+try{var c=JSON.parse(localStorage.getItem(KEY)||"[]");paint(c,"पहिले सेभ गरिएको")}catch(e){}
+window.loadLiveNews=loadNews;
+loadNews();
+setInterval(loadNews,300000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)loadNews()});
+})();
+</script>
+</body></html>
